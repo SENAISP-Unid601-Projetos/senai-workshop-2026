@@ -483,7 +483,7 @@ window.SITE = {
           integrantes: ["Arthur Jacob de Paiva Santos", "Eduardo Minetto Corregliano", "Matheus de Rizzo Valério", "Pedro Miuel Gastaldi da Costa", "Rafael Ceschi Rufino"],
           subtitulo: "Onde o legado industrial encontra a automação.",
           descricao: "O projeto consiste no retrofit de uma mesa cartesiana do SENAI, com a limpeza e manutenção dos componentes eletrônicos e pneumáticos, além da renovação estrutural. A mesa possui três pistões que movimentam os eixos X, Y e Z por meio de válvulas pneumáticas 3/2 vias, simulando um processo industrial em que uma peça é retirada do ponto inicial e levada até o extremo oposto, onde é armazenada em uma de duas caixas, destinadas a peças pequenas e grandes. O controle é feito por CLP e ESP32, integrados por uma placa de interface de comunicação, e a mesa também pode ser movimentada pelo celular, por meio da dashboard no Grafana, que permite o acompanhamento e o acionamento do sistema. Sensores de baixo custo com alimentação de 24 V monitoram ruído, vibração e temperatura, e o projeto adota um conceito modular, permitindo que a mesa cartesiana opere em conjunto com a mesa seletora, formando uma célula de trabalho integrada.",
-          imagem: "img/projetos/ele-10.jpeg",
+          imagem: "img/projetos/ele-10.jpg",
           alunos: 0,
           apresentacao: [
             { data: "02/12/2026", horario: "das 13h30 às 16h30" }

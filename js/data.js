@@ -204,7 +204,7 @@ window.SITE = {
           nome: "Clear Spaces",
           turma: "2IDS-SC",
           integrantes: ["Vinícius Bernardi Sant'Ana", "Júlio Cesar Pires Miranda dos Santos", "Luan Fernandes da Silva", "Letícia Salvador Ciscare"],
-          subtitulo: "Ambientes limpos, organizados e prontos para você!", 
+          subtitulo: "Ambientes limpos, organizados e prontos para você!",
           descricao: "A Clear Spaces é uma plataforma inteligente para gerenciamento de limpeza de ambientes corporativos. O sistema permite organizar tarefas, acompanhar serviços realizados, controlar cronogramas e monitorar a execução das atividades, proporcionando mais eficiência, praticidade e qualidade na gestão dos espaços.",
           imagem: "img/projetos/ds-8.png",
           alunos: 0,
@@ -221,7 +221,7 @@ window.SITE = {
           nome: "Ajuda+",
           turma: "2IDS-SC",
           integrantes: ["Alany de Castro Tanganelli dos Santos", "Ana Lívia De Carvalho Ferreira", "Emanuella Frederico", "Gabriel De Oliveira"],
-          subtitulo: "Com o Ajuda+, o apoio e a conexão são para você!", 
+          subtitulo: "Com o Ajuda+, o apoio e a conexão são para você!",
           descricao: "O Ajuda+ é uma plataforma digital que reúne instituições de caridade em perfis detalhados e transparentes. A confiança do doador vem de extratos públicos que mostram toda a movimentação financeira de receitas e despesas de cada instituição. O sistema também facilita o ato de doar, com filtros por região e por tipo de apoio, e dá visibilidade às instituições com menos recursos, para que a ajuda seja distribuída de forma justa.",
           imagem: "img/projetos/ds-9.png",
           alunos: 0,
@@ -408,7 +408,7 @@ window.SITE = {
           apresentacao: [
             { data: "01/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
-          landing: "",
+          landing: "https://sites.google.com/aluno.senai.br/celeste",
           funcionamento: "https://youtu.be/yrtjfqIibZw",
           comercial: "https://youtu.be/M1Rl0uU523Q"
         },
@@ -483,7 +483,7 @@ window.SITE = {
           integrantes: ["Arthur Jacob de Paiva Santos", "Eduardo Minetto Corregliano", "Matheus de Rizzo Valério", "Pedro Miuel Gastaldi da Costa", "Rafael Ceschi Rufino"],
           subtitulo: "Onde o legado industrial encontra a automação.",
           descricao: "O projeto consiste no retrofit de uma mesa cartesiana do SENAI, com a limpeza e manutenção dos componentes eletrônicos e pneumáticos, além da renovação estrutural. A mesa possui três pistões que movimentam os eixos X, Y e Z por meio de válvulas pneumáticas 3/2 vias, simulando um processo industrial em que uma peça é retirada do ponto inicial e levada até o extremo oposto, onde é armazenada em uma de duas caixas, destinadas a peças pequenas e grandes. O controle é feito por CLP e ESP32, integrados por uma placa de interface de comunicação, e a mesa também pode ser movimentada pelo celular, por meio da dashboard no Grafana, que permite o acompanhamento e o acionamento do sistema. Sensores de baixo custo com alimentação de 24 V monitoram ruído, vibração e temperatura, e o projeto adota um conceito modular, permitindo que a mesa cartesiana opere em conjunto com a mesa seletora, formando uma célula de trabalho integrada.",
-          imagem: "img/projetos/mec-x.jpeg",
+          imagem: "img/projetos/ele-10.jpeg",
           alunos: 0,
           apresentacao: [
             { data: "02/12/2026", horario: "das 13h30 às 16h30" }

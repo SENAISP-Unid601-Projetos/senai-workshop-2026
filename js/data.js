@@ -196,7 +196,7 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://flaviaalmeiida.github.io/landing-page-/",
-          funcionamento: "",
+          funcionamento: "https://www.youtube.com/watch?v=rl2sS3yAOrI",
           comercial: ""
         },
         {
@@ -213,8 +213,8 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://landingpageclearspaces.vercel.app/",
-          funcionamento: "",
-          comercial: ""
+          funcionamento: "https://www.youtube.com/watch?v=gPH0S10max4",
+          comercial: "https://www.youtube.com/shorts/QhiF8KRxi34"
         },
         {
           id: "ds-9",
@@ -230,8 +230,8 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://fredd-08.github.io/ajuda-landingpage/",
-          funcionamento: "",
-          comercial: ""
+          funcionamento: "https://www.youtube.com/watch?v=OAe-ZXOTP6s",
+          comercial: "https://www.youtube.com/watch?v=kWJJDX7I4VM"
         },
         {
           id: "ds-10",
@@ -247,7 +247,7 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://giulianodanellipau.github.io/HelpSanca-LandingPage/",
-          funcionamento: "",
+          funcionamento: "https://www.youtube.com/watch?v=yJiVzv_zgI8",
           comercial: ""
         },
         {
@@ -264,8 +264,8 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://belugasite.vercel.app/",
-          funcionamento: "",
-          comercial: ""
+          funcionamento: "https://www.youtube.com/watch?v=aBp07_c1nuE",
+          comercial: "https://www.youtube.com/watch?v=CuY81B7RVhc"
         },
         {
           id: "ds-12",
@@ -298,8 +298,8 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://ruanfernandesdasilva.github.io/landing-page/",
-          funcionamento: "",
-          comercial: ""
+          funcionamento: "https://www.youtube.com/watch?v=jlkhDCEx5cs",
+          comercial: "https://www.youtube.com/watch?v=_tPKgFLBrUo"
         },
         {
           id: "ds-14",
@@ -315,8 +315,8 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://landing-page-wt6o.onrender.com/",
-          funcionamento: "",
-          comercial: ""
+          funcionamento: "https://www.youtube.com/watch?v=2vWbP5NBhig",
+          comercial: "https://www.youtube.com/watch?v=Bt3ZGHwjOQM"
         }
       ]
     },
@@ -520,7 +520,7 @@ window.SITE = {
             { data: "03/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://sites.google.com/aluno.senai.br/lathevision/in%C3%ADcio",
-          funcionamento: "https://youtu.be/W4yv00il-30?si=Dj0v7-xhAh2rdR9b",
+          funcionamento: "https://youtu.be/JEfzY0aZiY0?si=1cpOa_2anrwpUECI",
           comercial: "https://youtu.be/uBuyZBMDfOs?si=8o5PJ-8WecO1SlDf"
         },
         {

@@ -6,6 +6,7 @@
   var I18N = {
     pt: {
       theme: "Tema", back: "← Voltar", eyebrow: "São Carlos · Tecnologia em Ação",
+      mural: "Mural Ao Vivo", muralTitle: "Abrir mural rotativo com os projetos em apresentação agora",
       heroTitle: 'Workshop SENAI <span class="grad">2026</span>',
       heroSub: "Desenvolvimento de Sistemas, Eletroeletrônica e Mecatrônica",
       seeClasses: "Conheça as turmas",
@@ -108,6 +109,7 @@
     },
     en: {
       theme: "Theme", back: "← Back", eyebrow: "São Carlos · Technology in Action",
+      mural: "Live Board", muralTitle: "Open live rotating board of projects presenting right now",
       heroTitle: 'SENAI Workshop <span class="grad">2026</span>',
       heroSub: "Systems Development, Electronics and Mechatronics",
       seeClasses: "Meet the classes",
@@ -543,6 +545,9 @@
         ? '<a class="btn-ghost back" href="' + home + '">' + T("back") + '</a>'
         : '<a class="logo" href="' + home + '">SEN<span>AI</span></a>') +
       '<div class="header-actions">' +
+      (!isCourse
+        ? '<a class="btn-ghost header-mural-btn" href="mural.html" title="' + esc(T("muralTitle")) + '"><span class="mural-live-dot" aria-hidden="true"></span><span>' + esc(T("mural")) + '</span></a>'
+        : '') +
       '<button class="btn-ghost" id="themeBtn">' + T("theme") + ' ' + (theme === "dark" ? "☀" : "☾") + '</button>' +
       '<button class="btn-ghost btn-lang" id="langBtn" title="' + (lang === "pt" ? "Alterar idioma: Português / English" : "Switch language: Portuguese / English") + '" aria-label="' + (lang === "pt" ? "Idioma: Português selecionado" : "Language: English selected") + '">' +
       '<span class="lang-icon">🌐</span>' +

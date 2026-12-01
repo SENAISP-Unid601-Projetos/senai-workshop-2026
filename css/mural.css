@@ -1,0 +1,918 @@
+/* =====================================================================
+   SENAI WORKSHOP 2026 — MURAL AO VIVO (PAINEL ROTATIVO 10s)
+   ===================================================================== */
+
+body.mural-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 12% 8%, rgba(228, 0, 43, 0.16), transparent 60%),
+    radial-gradient(850px 520px at 88% 92%, rgba(10, 108, 255, 0.16), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+.mural-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mural-container {
+  width: min(1440px, 94%);
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.mural-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.mural-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+
+.mural-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mural-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mural-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #10b981;
+}
+
+.mural-live-badge.is-sim {
+  color: #f59e0b;
+}
+
+.mural-live-badge.is-idle {
+  color: var(--muted);
+}
+
+.mural-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  animation: muralPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes muralPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.mural-heading {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ---------- Relógio Ao Vivo ---------- */
+.mural-clock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  min-width: 155px;
+}
+
+.mural-clock-time {
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.mural-clock-date {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+/* ---------- Ações do Header ---------- */
+.mural-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mural-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mural-icon-btn {
+  padding: 8px 12px;
+  min-width: 38px;
+  text-align: center;
+}
+
+.mural-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mural-play-btn.is-paused {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.mural-sim-btn.is-active {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.mural-back-btn {
+  border-color: color-mix(in srgb, var(--red) 45%, var(--line));
+}
+
+/* ---------- Barra de Simulação ---------- */
+.mural-sim-bar {
+  background: color-mix(in srgb, #f59e0b 10%, var(--bg-2));
+  border-top: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 10px 0;
+}
+
+.mural-sim-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mural-sim-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+}
+
+.mural-sim-info strong {
+  color: #f59e0b;
+}
+
+.mural-sim-info span {
+  color: var(--muted);
+}
+
+.mural-sim-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mural-sim-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mural-sim-field input {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.mural-sim-apply {
+  background: #f59e0b;
+  color: #0a0e16;
+  border-color: #f59e0b;
+}
+
+.mural-sim-apply:hover {
+  background: #fbbf24;
+  color: #0a0e16;
+  border-color: #fbbf24;
+}
+
+.mural-sim-preset,
+.mural-sim-reset {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+/* ---------- Main / Toolbar ---------- */
+.mural-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 0 28px;
+}
+
+.mural-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mural-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mural-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.mural-filter-chip:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--red) 50%, var(--line));
+}
+
+.mural-filter-chip.active {
+  background: linear-gradient(135deg, var(--red), #b80022);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(228, 0, 43, 0.28);
+}
+
+.mural-filter-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="light"] .mural-filter-chip:not(.active) .mural-filter-count {
+  background: rgba(16, 24, 40, 0.08);
+}
+
+.mural-rotation-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mural-counter {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mural-countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* ---------- Barra de Progresso 10s ---------- */
+.mural-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.mural-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red), var(--red-2), var(--blue));
+  transition: width 0.1s linear;
+}
+
+/* ---------- Palco Principal (Card do Projeto) ---------- */
+.mural-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.mural-spotlight {
+  display: grid;
+  grid-template-columns: minmax(300px, 42%) 1fr;
+  gap: 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  animation: muralFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes muralFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mural-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mural-cover-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(228, 0, 43, 0.25), rgba(10, 108, 255, 0.28));
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mural-cover-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mural-cover-fallback {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.mural-cover-overlay-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mural-course-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: rgba(10, 14, 22, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mural-course-pill.course-ds { border-color: rgba(59, 130, 246, 0.7); background: rgba(10, 108, 255, 0.86); }
+.mural-course-pill.course-ele { border-color: rgba(245, 158, 11, 0.7); background: rgba(217, 119, 6, 0.88); }
+.mural-course-pill.course-mec { border-color: rgba(228, 0, 43, 0.7); background: rgba(228, 0, 43, 0.88); }
+
+.mural-turma-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(10, 14, 22, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Agenda ativa destacada abaixo da foto */
+.mural-schedule-box {
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mural-schedule-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.mural-schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  border: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+.mural-schedule-item.is-now {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.mural-schedule-now-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #10b981;
+}
+
+/* ---------- Coluna de Informações ---------- */
+.mural-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mural-info-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mural-status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mural-presenting-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.mural-project-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.mural-project-sub {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  color: var(--red-2);
+}
+
+[data-theme="light"] .mural-project-sub {
+  color: var(--red);
+}
+
+.mural-project-desc {
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.mural-members-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mural-members-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.mural-members-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mural-member-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Rodapé do card: Links + QR Code */
+.mural-info-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.mural-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mural-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.mural-action-link:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateY(-1px);
+}
+
+.mural-action-link.primary {
+  background: linear-gradient(135deg, var(--red), #b80022);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.mural-action-link.primary:hover {
+  color: #ffffff;
+  filter: brightness(1.08);
+}
+
+.mural-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-left: auto;
+}
+
+.mural-qr-frame {
+  width: 82px;
+  height: 82px;
+  background: #ffffff;
+  padding: 5px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.mural-qr-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mural-qr-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 170px;
+}
+
+.mural-qr-caption strong {
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.mural-qr-caption span {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* ---------- Fila de Projetos Ativos ---------- */
+.mural-queue-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mural-queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mural-queue-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.mural-next-hint {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mural-next-hint strong {
+  color: var(--text);
+}
+
+.mural-queue-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.mural-queue-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: left;
+  min-width: 185px;
+  max-width: 240px;
+}
+
+.mural-queue-item:hover {
+  border-color: color-mix(in srgb, var(--red) 50%, var(--line));
+  transform: translateY(-2px);
+}
+
+.mural-queue-item.active {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 12%, var(--card));
+  box-shadow: 0 6px 20px rgba(228, 0, 43, 0.2);
+}
+
+.mural-queue-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card-2);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.mural-queue-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mural-queue-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mural-queue-meta strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mural-queue-meta span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Estado Vazio / Intervalo ---------- */
+.mural-empty-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 40px 28px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.mural-empty-icon {
+  font-size: 3rem;
+}
+
+.mural-empty-card h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 900;
+}
+
+.mural-empty-desc {
+  color: var(--muted);
+  max-width: 680px;
+  font-size: 1rem;
+}
+
+.mural-upcoming-box {
+  width: min(860px, 100%);
+  margin-top: 12px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mural-upcoming-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mural-upcoming-header strong {
+  font-size: 0.96rem;
+}
+
+.mural-upcoming-header span {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.mural-upcoming-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mural-upcoming-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.mural-empty-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ---------- Fullscreen adjustments ---------- */
+:fullscreen body.mural-body .mural-header,
+body.mural-fullscreen .mural-header {
+  position: relative;
+}
+
+:fullscreen .mural-spotlight,
+body.mural-fullscreen .mural-spotlight {
+  padding: 32px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .mural-spotlight {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .mural-cover-box {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 640px) {
+  .mural-header-inner {
+    gap: 10px;
+  }
+
+  .mural-clock-card {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .mural-actions .btn-ghost {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .mural-qr-card {
+    width: 100%;
+    margin-left: 0;
+  }
+}

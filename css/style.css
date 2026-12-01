@@ -182,6 +182,28 @@ button {
   color: #ffb703;
 }
 
+.header-mural-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.header-mural-btn .mural-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+  flex-shrink: 0;
+  animation: headerLivePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes headerLivePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
 .back {
   display: inline-flex;
   gap: 6px;

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI Workshop 2026 — Mural Ao Vivo · Eletroeletrônica</title>
+  <meta name="description"
+    content="Mural ao vivo com os projetos de Eletroeletrônica em apresentação no dia e horário atual do Workshop SENAI São Carlos 2026.">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="apple-touch-icon" href="../img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=4.3">
+  <link rel="stylesheet" href="../css/mural.css?v=1.0">
+</head>
+
+<body class="mural-body" data-page="mural" data-course="eletroeletronica">
+  <div id="mural-app" class="mural-app">
+    <header class="mural-header">
+      <div class="mural-container mural-header-inner">
+        <div class="mural-brand-group">
+          <a class="logo" href="../index.html" title="SENAI Workshop 2026">SEN<span>AI</span></a>
+          <div class="mural-title-block">
+            <div class="mural-live-badge" id="muralLiveBadge">
+              <span class="mural-pulse-dot" aria-hidden="true"></span>
+              <span id="muralBadgeText">MURAL AO VIVO</span>
+            </div>
+            <h1 class="mural-heading" id="muralHeading">Mural · Eletroeletrônica</h1>
+          </div>
+        </div>
+
+        <div class="mural-clock-card" aria-live="polite">
+          <div class="mural-clock-time" id="muralClockTime">--:--:--</div>
+          <div class="mural-clock-date" id="muralClockDate">--/--/----</div>
+        </div>
+
+        <div class="mural-actions">
+          <div class="mural-nav-controls" role="group" aria-label="Controles do mural">
+            <button type="button" class="btn-ghost mural-icon-btn" id="muralPrevBtn" title="Projeto anterior" aria-label="Projeto anterior">◀</button>
+            <button type="button" class="btn-ghost mural-play-btn" id="muralPlayPauseBtn" title="Pausar ou retomar rotação automática">
+              <span id="muralPlayIcon">⏸</span>
+              <span id="muralPlayLabel">Pausar</span>
+            </button>
+            <button type="button" class="btn-ghost mural-icon-btn" id="muralNextBtn" title="Próximo projeto" aria-label="Próximo projeto">▶</button>
+          </div>
+
+          <button type="button" class="btn-ghost mural-sim-btn" id="muralSimToggleBtn" title="Simular outro dia/horário para teste local">
+            <span>🕒</span>
+            <span id="muralSimBtnLabel">Simular</span>
+          </button>
+
+          <button type="button" class="btn-ghost" id="muralFullscreenBtn" title="Alternar modo Tela Cheia">
+            <span>⛶</span>
+            <span id="muralFsLabel">Tela Cheia</span>
+          </button>
+
+          <button type="button" class="btn-ghost" id="muralThemeBtn">Tema ☀</button>
+
+          <button type="button" class="btn-ghost btn-lang" id="muralLangBtn" title="Alterar idioma: Português / English" aria-label="Alterar idioma">
+            <span class="lang-icon">🌐</span>
+            <span class="lang-badges">
+              <span class="lang-badge active" id="mural-lang-pt">PT</span>
+              <span class="lang-divider">|</span>
+              <span class="lang-badge" id="mural-lang-en">EN</span>
+            </span>
+          </button>
+
+          <a href="eletroeletronica.html" class="btn-ghost mural-back-btn" id="muralBackBtn">← Voltar para a Turma</a>
+        </div>
+      </div>
+
+      <div class="mural-sim-bar" id="muralSimBar" style="display: none;">
+        <div class="mural-container mural-sim-inner">
+          <div class="mural-sim-info">
+            <strong id="muralSimBarTitle">🧪 Modo de Teste de Horário:</strong>
+            <span id="muralSimBarHint">Escolha um dia e horário para visualizar os projetos agendados naquele momento.</span>
+          </div>
+          <div class="mural-sim-inputs">
+            <label class="mural-sim-field">
+              <span id="muralSimDateLabel">Data</span>
+              <input type="date" id="muralSimDate" value="2026-12-01">
+            </label>
+            <label class="mural-sim-field">
+              <span id="muralSimTimeLabel">Hora</span>
+              <input type="time" id="muralSimTime" value="10:00">
+            </label>
+            <button type="button" class="btn-ghost mural-sim-apply" id="muralSimApplyBtn">Aplicar</button>
+            <button type="button" class="btn-ghost mural-sim-preset" data-date="2026-12-01" data-time="09:30">01/12 09:30</button>
+            <button type="button" class="btn-ghost mural-sim-preset" data-date="2026-12-01" data-time="14:30">01/12 14:30</button>
+            <button type="button" class="btn-ghost mural-sim-preset" data-date="2026-12-02" data-time="14:30">02/12 14:30</button>
+            <button type="button" class="btn-ghost mural-sim-reset" id="muralSimResetBtn">Voltar ao Tempo Real</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mural-main mural-container">
+      <section class="mural-toolbar" aria-label="Filtros e progresso da rotação">
+        <div class="mural-filters" id="muralCourseFilters"></div>
+        <div class="mural-rotation-status">
+          <span class="mural-counter" id="muralCounter">0 de 0</span>
+          <span class="mural-countdown-pill" id="muralCountdownPill">10s</span>
+        </div>
+      </section>
+
+      <div class="mural-progress-track" aria-hidden="true">
+        <div class="mural-progress-fill" id="muralProgressFill"></div>
+      </div>
+
+      <section id="muralStage" class="mural-stage" aria-live="polite"></section>
+
+      <section class="mural-queue-section" id="muralQueueSection">
+        <div class="mural-queue-header">
+          <span class="mural-queue-title" id="muralQueueTitle">Em apresentação neste horário</span>
+          <span class="mural-next-hint" id="muralNextHint"></span>
+        </div>
+        <div class="mural-queue-track" id="muralQueueTrack"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/qrcode.min.js"></script>
+  <script src="../js/data.js?v=5.5"></script>
+  <script src="../js/mural.js?v=1.1"></script>
+</body>
+
+</html>

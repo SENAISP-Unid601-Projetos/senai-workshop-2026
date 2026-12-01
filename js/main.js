@@ -540,14 +540,14 @@
   /* ----- header ----- */
   function headerHTML(isCourse) {
     var home = isCourse ? "../index.html" : "index.html";
+    var courseKey = isCourse && document.body ? String(document.body.getAttribute("data-page") || "").trim() : "";
+    var muralHref = (isCourse && courseKey) ? ("mural-" + courseKey + ".html") : "mural.html";
     return '<header class="header"><div class="container">' +
       (isCourse
         ? '<a class="btn-ghost back" href="' + home + '">' + T("back") + '</a>'
         : '<a class="logo" href="' + home + '">SEN<span>AI</span></a>') +
       '<div class="header-actions">' +
-      (!isCourse
-        ? '<a class="btn-ghost header-mural-btn" href="mural.html" title="' + esc(T("muralTitle")) + '"><span class="mural-live-dot" aria-hidden="true"></span><span>' + esc(T("mural")) + '</span></a>'
-        : '') +
+      '<a class="btn-ghost header-mural-btn" href="' + esc(muralHref) + '" title="' + esc(T("muralTitle")) + '"><span class="mural-live-dot" aria-hidden="true"></span><span>' + esc(T("mural")) + '</span></a>' +
       '<button class="btn-ghost" id="themeBtn">' + T("theme") + ' ' + (theme === "dark" ? "☀" : "☾") + '</button>' +
       '<button class="btn-ghost btn-lang" id="langBtn" title="' + (lang === "pt" ? "Alterar idioma: Português / English" : "Switch language: Portuguese / English") + '" aria-label="' + (lang === "pt" ? "Idioma: Português selecionado" : "Language: English selected") + '">' +
       '<span class="lang-icon">🌐</span>' +

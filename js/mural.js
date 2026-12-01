@@ -1,4 +1,4 @@
-/* ===== SENAI Workshop 2026 — Mural Ao Vivo (Apresentações no Dia e Hora Atual) ===== */
+/* ===== SENAI Workshop 2026 — Mural Ao Vivo (Geral e Por Turma/Curso) ===== */
 (function () {
   "use strict";
 
@@ -6,15 +6,22 @@
   var ROTATION_SECONDS = 10;
   var ROTATION_MS = ROTATION_SECONDS * 1000;
 
+  var bodyEl = document.body;
+  var lockedCourse = bodyEl ? String(bodyEl.getAttribute("data-course") || "").trim() : "";
+  var isSubdir = !!lockedCourse || /\/html\//i.test(window.location.pathname || "");
+
   var I18N = {
     pt: {
       pageTitle: "SENAI Workshop 2026 — Mural Ao Vivo de Apresentações",
+      pageTitleCourse: "SENAI Workshop 2026 — Mural Ao Vivo · {curso}",
       badgeLive: "MURAL AO VIVO",
       badgeSim: "MODO SIMULAÇÃO",
       badgeIdle: "AGUARDANDO HORÁRIO",
       heading: "Projetos em Apresentação Agora",
+      headingCourse: "Mural · {curso}",
       theme: "Tema",
       back: "← Voltar ao Site",
+      backCourse: "← Voltar para a Turma",
       pause: "Pausar",
       resume: "Retomar",
       simBtn: "Simular",
@@ -27,6 +34,7 @@
       fullscreen: "Tela Cheia",
       exitFullscreen: "Sair da Tela Cheia",
       filterAll: "Todos",
+      filterAllTurmas: "Todas as turmas",
       of: "de",
       presentingNow: "Em apresentação agora",
       scheduleTitle: "Agenda deste projeto",
@@ -43,6 +51,7 @@
       pausedHint: "Rotação pausada",
       emptyTitle: "Nenhuma apresentação neste horário",
       emptyDescInterval: "Estamos em intervalo ou fora da janela de apresentação dos grupos no horário consultado.",
+      emptyDescCourseInterval: "Nenhum grupo de {curso} está agendado para apresentar exatamente neste dia e horário.",
       emptyUpcomingTitle: "Próximo bloco agendado",
       emptyNoUpcoming: "Não há apresentações futuras cadastradas na agenda após este horário.",
       openSimBtn: "🕒 Simular outro dia/horário",
@@ -53,12 +62,15 @@
     },
     en: {
       pageTitle: "SENAI Workshop 2026 — Live Presentation Board",
+      pageTitleCourse: "SENAI Workshop 2026 — Live Board · {curso}",
       badgeLive: "LIVE BOARD",
       badgeSim: "SIMULATION MODE",
       badgeIdle: "OFF HOURS",
       heading: "Projects Presenting Right Now",
+      headingCourse: "Live Board · {curso}",
       theme: "Theme",
       back: "← Back to Site",
+      backCourse: "← Back to Class",
       pause: "Pause",
       resume: "Resume",
       simBtn: "Simulate",
@@ -71,6 +83,7 @@
       fullscreen: "Fullscreen",
       exitFullscreen: "Exit Fullscreen",
       filterAll: "All",
+      filterAllTurmas: "All groups",
       of: "of",
       presentingNow: "Presenting right now",
       scheduleTitle: "Project schedule",
@@ -87,6 +100,7 @@
       pausedHint: "Rotation paused",
       emptyTitle: "No presentations at this time",
       emptyDescInterval: "No teams are scheduled to present at the exact checked date and time.",
+      emptyDescCourseInterval: "No {curso} teams are scheduled to present at this exact date and time.",
       emptyUpcomingTitle: "Next scheduled slot",
       emptyNoUpcoming: "There are no upcoming scheduled presentations after this time.",
       openSimBtn: "🕒 Simulate another date/time",
@@ -130,6 +144,20 @@
     return u;
   }
 
+  function resolveImg(u) {
+    u = safeUrl(u);
+    if (!u) return "";
+    if (/^(https?:|\/\/|data:)/i.test(u)) return u;
+    if (isSubdir) {
+      if (u.indexOf("../") === 0) return u;
+      if (u.indexOf("./") === 0) u = u.substring(2);
+      if (u.indexOf("/") === 0) return u;
+      return "../" + u;
+    }
+    if (u.indexOf("../") === 0) return u.replace(/^\.\.\//, "");
+    return u;
+  }
+
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", theme);
   }
@@ -161,8 +189,19 @@
       return custom + "/html/" + courseKey + ".html#" + pid;
     }
     var hrefClean = window.location.href.split("#")[0].split("?")[0];
+    if (isSubdir) {
+      var dirBase = hrefClean.replace(/\/[^\/]*$/, "");
+      return dirBase + "/" + courseKey + ".html#" + pid;
+    }
     var baseHref = hrefClean.replace(/mural\.html$/i, "").replace(/index\.html$/i, "").replace(/\/+$/, "");
     return baseHref + "/html/" + courseKey + ".html#" + pid;
+  }
+
+  function getCoursePageLink(courseKey, pid) {
+    if (isSubdir) {
+      return courseKey + ".html#" + pid;
+    }
+    return "html/" + courseKey + ".html#" + pid;
   }
 
   function formatTurma(turmaVal) {
@@ -272,12 +311,70 @@
     return { sigla: courseKey.toUpperCase().slice(0, 4), css: "course-ds" };
   }
 
+  function interleaveByKey(items, keyFn) {
+    if (!items || items.length <= 1) return items ? items.slice() : [];
+    var buckets = {};
+    var keys = [];
+    items.forEach(function (item) {
+      var k = keyFn(item) || "__outro__";
+      if (!buckets[k]) {
+        buckets[k] = [];
+        keys.push(k);
+      }
+      buckets[k].push(item);
+    });
+    if (keys.length <= 1) return items.slice();
+
+    var result = [];
+    var maxLen = 0;
+    keys.forEach(function (k) {
+      if (buckets[k].length > maxLen) maxLen = buckets[k].length;
+    });
+    for (var round = 0; round < maxLen; round++) {
+      for (var i = 0; i < keys.length; i++) {
+        var el = buckets[keys[i]][round];
+        if (el !== undefined) result.push(el);
+      }
+    }
+    return result;
+  }
+
   /* ----- Coleta & Intercalação de Projetos Ativos ----- */
   function collectAllActiveEntries(dateInstance) {
     var cursos = S.cursos || {};
-    var byCourse = {};
-    var courseKeys = Object.keys(cursos);
+    var courseKeys = (lockedCourse && cursos[lockedCourse]) ? [lockedCourse] : Object.keys(cursos);
 
+    if (lockedCourse && cursos[lockedCourse]) {
+      var c = cursos[lockedCourse];
+      var list = [];
+      (c.projetos || []).forEach(function (p, idx) {
+        var sched = formatScheduleList(p);
+        var activeSlot = null;
+        for (var i = 0; i < sched.length; i++) {
+          if (isScheduleSlotActiveAt(sched[i], dateInstance)) {
+            activeSlot = sched[i];
+            break;
+          }
+        }
+        if (activeSlot) {
+          list.push({
+            project: p,
+            courseKey: lockedCourse,
+            course: c,
+            courseMeta: getCourseMeta(lockedCourse),
+            turmaText: formatTurma(p.turma),
+            originalIndex: idx,
+            id: getProjectId(p, lockedCourse, idx),
+            schedule: sched,
+            activeSlot: activeSlot
+          });
+        }
+      });
+      // Intercala sub-turmas daquele curso (ex: 2IDS-SEDUC e 2IDS-SC)
+      return interleaveByKey(list, function (e) { return e.turmaText; });
+    }
+
+    var byCourse = {};
     courseKeys.forEach(function (courseKey) {
       var c = cursos[courseKey];
       if (!c || !Array.isArray(c.projetos)) return;
@@ -297,6 +394,7 @@
             courseKey: courseKey,
             course: c,
             courseMeta: getCourseMeta(courseKey),
+            turmaText: formatTurma(p.turma),
             originalIndex: idx,
             id: getProjectId(p, courseKey, idx),
             schedule: sched,
@@ -326,12 +424,13 @@
   /* Busca o próximo horário/dia agendado quando não há nada agora */
   function findNextScheduledBlock(dateInstance) {
     var cursos = S.cursos || {};
+    var courseKeys = (lockedCourse && cursos[lockedCourse]) ? [lockedCourse] : Object.keys(cursos);
     var nowMs = dateInstance.getTime();
     var bestStartMs = Infinity;
     var bestInfo = null;
     var entriesByStart = {};
 
-    Object.keys(cursos).forEach(function (courseKey) {
+    courseKeys.forEach(function (courseKey) {
       var c = cursos[courseKey];
       if (!c || !Array.isArray(c.projetos)) return;
       c.projetos.forEach(function (p) {
@@ -375,7 +474,8 @@
   /* ----- Estado do Mural ----- */
   var allActiveEntries = [];
   var filteredEntries = [];
-  var selectedCourse = "all";
+  var selectedCourse = lockedCourse || "all";
+  var selectedTurma = "all";
   var currentIndex = 0;
   var isPaused = false;
   var simulatedDate = null;
@@ -384,13 +484,19 @@
   var lastMinuteKey = "";
   var lastEntriesSignature = "";
 
-  /* Lê parâmetros iniciais opcionais da URL (?curso=ds&data=2026-12-02&hora=14:00) */
+  /* Lê parâmetros iniciais opcionais da URL (?curso=ds&turma=2IDS-SC&data=2026-12-02&hora=14:00) */
   function readUrlParams() {
     try {
       var params = new URLSearchParams(window.location.search);
-      var cursoParam = params.get("curso");
-      if (cursoParam && S.cursos && S.cursos[cursoParam]) {
-        selectedCourse = cursoParam;
+      if (!lockedCourse) {
+        var cursoParam = params.get("curso");
+        if (cursoParam && S.cursos && S.cursos[cursoParam]) {
+          selectedCourse = cursoParam;
+        }
+      }
+      var turmaParam = params.get("turma");
+      if (turmaParam) {
+        selectedTurma = turmaParam;
       }
       var dataParam = params.get("data");
       var horaParam = params.get("hora");
@@ -405,9 +511,8 @@
 
   function buildDateFromInputs(dateVal, timeVal) {
     if (!dateVal) return null;
-    var dParts;
     if (/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
-      dParts = dateVal.split("-");
+      var dParts = dateVal.split("-");
       var yr = parseInt(dParts[0], 10);
       var mo = parseInt(dParts[1], 10);
       var dy = parseInt(dParts[2], 10);
@@ -422,6 +527,11 @@
   function getEffectiveNow() {
     if (simulatedDate) return new Date(simulatedDate.getTime());
     return new Date();
+  }
+
+  function getLockedCourseName() {
+    if (!lockedCourse || !S.cursos || !S.cursos[lockedCourse]) return "";
+    return tr(S.cursos[lockedCourse].nome);
   }
 
   function updateClockDisplay(now) {
@@ -447,11 +557,18 @@
   }
 
   function updateHeaderTexts() {
-    document.title = T("pageTitle");
+    var courseName = getLockedCourseName();
+    document.title = courseName
+      ? T("pageTitleCourse").replace("{curso}", courseName)
+      : T("pageTitle");
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
 
     var headingEl = document.getElementById("muralHeading");
-    if (headingEl) headingEl.textContent = T("heading");
+    if (headingEl) {
+      headingEl.textContent = courseName
+        ? T("headingCourse").replace("{curso}", courseName)
+        : T("heading");
+    }
 
     var badgeEl = document.getElementById("muralLiveBadge");
     var badgeTextEl = document.getElementById("muralBadgeText");
@@ -472,7 +589,15 @@
     if (themeBtn) themeBtn.textContent = T("theme") + " " + (theme === "dark" ? "☀" : "☾");
 
     var backBtn = document.getElementById("muralBackBtn");
-    if (backBtn) backBtn.textContent = T("back");
+    if (backBtn) {
+      if (lockedCourse) {
+        backBtn.setAttribute("href", lockedCourse + ".html");
+        backBtn.textContent = T("backCourse");
+      } else {
+        backBtn.setAttribute("href", isSubdir ? "../index.html" : "index.html");
+        backBtn.textContent = T("back");
+      }
+    }
 
     var playBtn = document.getElementById("muralPlayPauseBtn");
     var playIcon = document.getElementById("muralPlayIcon");
@@ -520,9 +645,51 @@
     if (simReset) simReset.textContent = T("simReset");
   }
 
-  function renderCourseFilters() {
+  function renderFilters() {
     var container = document.getElementById("muralCourseFilters");
     if (!container) return;
+
+    if (lockedCourse) {
+      // No mural da turma/curso, filtra pelas sub-turmas ativas (ex: 2IDS-SEDUC, 2IDS-SC)
+      var turmaCounts = {};
+      var turmaList = [];
+      allActiveEntries.forEach(function (entry) {
+        var tName = entry.turmaText || "";
+        if (!tName) return;
+        if (!turmaCounts[tName]) {
+          turmaCounts[tName] = 0;
+          turmaList.push(tName);
+        }
+        turmaCounts[tName]++;
+      });
+
+      if (selectedTurma !== "all" && !turmaCounts[selectedTurma]) {
+        selectedTurma = "all";
+      }
+
+      var htmlTurma = '<button type="button" class="mural-filter-chip' + (selectedTurma === "all" ? " active" : "") + '" data-turma="all">' +
+        '<span>' + esc(T("filterAllTurmas")) + '</span>' +
+        '<span class="mural-filter-count">' + allActiveEntries.length + '</span>' +
+        '</button>';
+
+      turmaList.forEach(function (tName) {
+        htmlTurma += '<button type="button" class="mural-filter-chip' + (selectedTurma === tName ? " active" : "") + '" data-turma="' + esc(tName) + '">' +
+          '<span>' + esc(tName) + '</span>' +
+          '<span class="mural-filter-count">' + turmaCounts[tName] + '</span>' +
+          '</button>';
+      });
+
+      container.innerHTML = htmlTurma;
+
+      var tBtns = container.querySelectorAll(".mural-filter-chip");
+      tBtns.forEach(function (btn) {
+        btn.onclick = function () {
+          selectedTurma = btn.getAttribute("data-turma") || "all";
+          applyFilterAndRender(true);
+        };
+      });
+      return;
+    }
 
     var counts = { all: allActiveEntries.length };
     Object.keys(S.cursos || {}).forEach(function (k) { counts[k] = 0; });
@@ -591,10 +758,15 @@
         upcomingHtml = '<p class="mural-empty-desc">' + esc(T("emptyNoUpcoming")) + '</p>';
       }
 
+      var courseName = getLockedCourseName();
+      var emptyDesc = courseName
+        ? T("emptyDescCourseInterval").replace("{curso}", courseName)
+        : T("emptyDescInterval");
+
       stage.innerHTML = '<article class="mural-empty-card">' +
         '<div class="mural-empty-icon">🕒</div>' +
         '<h2>' + esc(T("emptyTitle")) + '</h2>' +
-        '<p class="mural-empty-desc">' + esc(T("emptyDescInterval")) + '</p>' +
+        '<p class="mural-empty-desc">' + esc(emptyDesc) + '</p>' +
         upcomingHtml +
         '<div class="mural-empty-actions">' +
         '<button type="button" class="btn-ghost" id="muralEmptySimBtn">' + esc(T("openSimBtn")) + '</button>' +
@@ -623,8 +795,8 @@
     var p = entry.project;
     var c = entry.course;
     var now = getEffectiveNow();
-    var img = safeUrl(p.imagem || c.imagem);
-    var turmaText = formatTurma(p.turma);
+    var img = resolveImg(p.imagem || c.imagem);
+    var turmaText = entry.turmaText;
     var members = getMembersList(p);
     var shareUrl = getProjectShareUrl(p, entry.courseKey, entry.originalIndex);
 
@@ -655,7 +827,7 @@
     if (safeUrl(p.comercial)) {
       actionLinks += '<a class="mural-action-link" href="' + esc(safeUrl(p.comercial)) + '" target="_blank" rel="noopener">🎬 ' + esc(T("commercialPitch")) + ' ↗</a>';
     }
-    actionLinks += '<a class="mural-action-link" href="html/' + esc(entry.courseKey) + '.html#' + esc(entry.id) + '">🔎 ' + esc(T("coursePage")) + '</a>';
+    actionLinks += '<a class="mural-action-link" href="' + esc(getCoursePageLink(entry.courseKey, entry.id)) + '">🔎 ' + esc(T("coursePage")) + '</a>';
 
     var initials = String(p.nome || "S").trim().slice(0, 2).toUpperCase();
 
@@ -739,7 +911,7 @@
 
     track.innerHTML = filteredEntries.map(function (entry, idx) {
       var p = entry.project;
-      var img = safeUrl(p.imagem || entry.course.imagem);
+      var img = resolveImg(p.imagem || entry.course.imagem);
       var initials = String(p.nome || "S").trim().slice(0, 2).toUpperCase();
       return '<button type="button" class="mural-queue-item' + (idx === currentIndex ? ' active' : '') + '" data-qidx="' + idx + '">' +
         '<div class="mural-queue-thumb">' +
@@ -747,7 +919,7 @@
         '</div>' +
         '<div class="mural-queue-meta">' +
         '<strong>' + esc(p.nome) + '</strong>' +
-        '<span>' + esc(entry.courseMeta.sigla) + (formatTurma(p.turma) ? ' · ' + esc(formatTurma(p.turma)) : '') + '</span>' +
+        '<span>' + esc(entry.courseMeta.sigla) + (entry.turmaText ? ' · ' + esc(entry.turmaText) : '') + '</span>' +
         '</div>' +
         '</button>';
     }).join("");
@@ -783,7 +955,13 @@
   }
 
   function applyFilterAndRender(resetIndex) {
-    if (selectedCourse === "all") {
+    if (lockedCourse) {
+      if (selectedTurma === "all") {
+        filteredEntries = allActiveEntries.slice();
+      } else {
+        filteredEntries = allActiveEntries.filter(function (e) { return e.turmaText === selectedTurma; });
+      }
+    } else if (selectedCourse === "all") {
       filteredEntries = allActiveEntries.slice();
     } else {
       filteredEntries = allActiveEntries.filter(function (e) { return e.courseKey === selectedCourse; });
@@ -797,7 +975,7 @@
     }
 
     updateHeaderTexts();
-    renderCourseFilters();
+    renderFilters();
     renderStage();
   }
 

@@ -409,8 +409,8 @@ window.SITE = {
             { data: "01/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "",
-          funcionamento: "",
-          comercial: ""
+          funcionamento: "https://youtu.be/yrtjfqIibZw",
+          comercial: "https://youtu.be/M1Rl0uU523Q"
         },
         {
           id: "ele-6",
@@ -425,7 +425,7 @@ window.SITE = {
             { data: "01/12/2026", horario: "das 8h30 às 12h e das 13h30 às 17h" }
           ],
           landing: "https://sites.google.com/aluno.senai.br/linhaautomatizadaseparadoradep/vis%C3%A3o-geral",
-          funcionamento: "",
+          funcionamento: "https://youtu.be/o0YjVygcs9A",
           comercial: "https://www.youtube.com/watch?v=ZaypNz9lFbs"
         },
         {
@@ -473,25 +473,25 @@ window.SITE = {
             { data: "02/12/2026", horario: "das 13h30 às 16h30" }
           ],
           landing: "https://jegabriellifonseca-web.github.io/VISIONTECH/",
-          funcionamento: "",
+          funcionamento: "https://youtu.be/b9iGsJjB7-c?is=3F1WuLdLhtRKSvUk",
           comercial: "https://www.youtube.com/watch?v=J-OVlAiYMRw"
-        }/*,
+        },
         {
           id: "ele-10",
-          nome: "RetroTech",
+          nome: "RetroMotion",
           turma: "4ELE-VW",
           integrantes: ["Arthur Jacob de Paiva Santos", "Eduardo Minetto Corregliano", "Matheus de Rizzo Valério", "Pedro Miuel Gastaldi da Costa", "Rafael Ceschi Rufino"],
-          subtitulo: "Frase de destaque do projeto",
-          descricao: "Descreva aqui o objetivo e o diferencial do projeto do grupo.",
+          subtitulo: "Onde o legado industrial encontra a automação.",
+          descricao: "O projeto consiste no retrofit de uma mesa cartesiana do SENAI, com a limpeza e manutenção dos componentes eletrônicos e pneumáticos, além da renovação estrutural. A mesa possui três pistões que movimentam os eixos X, Y e Z por meio de válvulas pneumáticas 3/2 vias, simulando um processo industrial em que uma peça é retirada do ponto inicial e levada até o extremo oposto, onde é armazenada em uma de duas caixas, destinadas a peças pequenas e grandes. O controle é feito por CLP e ESP32, integrados por uma placa de interface de comunicação, e a mesa também pode ser movimentada pelo celular, por meio da dashboard no Grafana, que permite o acompanhamento e o acionamento do sistema. Sensores de baixo custo com alimentação de 24 V monitoram ruído, vibração e temperatura, e o projeto adota um conceito modular, permitindo que a mesa cartesiana opere em conjunto com a mesa seletora, formando uma célula de trabalho integrada.",
           imagem: "img/projetos/mec-x.jpeg",
           alunos: 0,
           apresentacao: [
             { data: "02/12/2026", horario: "das 13h30 às 16h30" }
           ],
-          landing: "",
-          funcionamento: "",
-          comercial: ""
-        }*/
+          landing: "https://rufino-exe.github.io/retromotion/",
+          funcionamento: "https://youtube.com/shorts/DMFsfk_AUIQ?feature=share",
+          comercial: "https://youtube.com/shorts/WEJjr1-40lQ"
+        }
       ]
     },
 

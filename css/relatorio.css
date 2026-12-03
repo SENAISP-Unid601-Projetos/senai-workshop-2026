@@ -345,6 +345,34 @@ body.rel-body {
   color: var(--text);
 }
 
+.rel-turma-breakdown {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--card-2) 45%, transparent);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rel-turma-breakdown-label {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.rel-turma-breakdown-item {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 600;
+}
+
 .rel-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -569,6 +597,19 @@ body.rel-body {
     background: #f1f5f9 !important;
     border-bottom: 1px solid #cbd5e1 !important;
     padding: 8px 12px !important;
+  }
+
+  .rel-turma-breakdown {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    padding: 6px 12px !important;
+    color: #334155 !important;
+  }
+
+  .rel-turma-breakdown-item {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
   }
 
   .rel-table {

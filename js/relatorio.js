@@ -455,6 +455,30 @@
     if (content) {
       content.innerHTML = sections.map(function (sec) {
         var secStats = computeStats(sec.list);
+        var turmaBreakdownHtml = "";
+        if (sec.showTurmaCol) {
+          var turmaMap = {};
+          var turmaOrder = [];
+          sec.list.forEach(function (p) {
+            if (!turmaMap[p.turma]) {
+              turmaMap[p.turma] = [];
+              turmaOrder.push(p.turma);
+            }
+            turmaMap[p.turma].push(p);
+          });
+          if (turmaOrder.length > 0) {
+            turmaBreakdownHtml = '<div class="rel-turma-breakdown">' +
+              '<span class="rel-turma-breakdown-label">Votos por turma:</span>' +
+              turmaOrder.map(function (tName) {
+                var tStats = computeStats(turmaMap[tName]);
+                return '<span class="rel-turma-breakdown-item">' +
+                  '<strong>' + esc(tName) + ':</strong> ' + tStats.totalVotos + ' voto' + (tStats.totalVotos === 1 ? '' : 's') +
+                  (tStats.avaliados > 0 ? ' · média ' + tStats.media.toFixed(2) : '') +
+                  '</span>';
+              }).join("") +
+              '</div>';
+          }
+        }
         return '<article class="rel-section-card' + (sec.pageBreak ? ' page-break-before' : '') + '">' +
           '<div class="rel-section-header">' +
           '<div class="rel-section-title-wrap">' +
@@ -464,9 +488,11 @@
           '<div class="rel-section-stats">' +
           '<span>Projetos: <strong>' + secStats.total + '</strong></span>' +
           '<span>Avaliados: <strong>' + secStats.avaliados + '</strong></span>' +
+          '<span>Votos: <strong>' + secStats.totalVotos + '</strong></span>' +
           '<span>Média: <strong>' + (secStats.avaliados > 0 ? secStats.media.toFixed(2) : '—') + '</strong></span>' +
           '</div>' +
           '</div>' +
+          turmaBreakdownHtml +
           renderTableHTML(sec.list, sec.showTurmaCol) +
           '</article>';
       }).join("");

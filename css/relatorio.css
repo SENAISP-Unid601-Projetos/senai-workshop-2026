@@ -1,0 +1,624 @@
+/* =====================================================================
+   SENAI WORKSHOP 2026 — RELATÓRIO DE AVALIAÇÕES & IMPRESSÃO
+   ===================================================================== */
+
+body.rel-body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+.rel-container {
+  width: min(1320px, 94%);
+  margin: 0 auto;
+}
+
+/* ---------- Header Interativo ---------- */
+.rel-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.rel-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+
+.rel-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rel-title-group h1 {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.rel-title-group p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rel-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rel-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rel-status-pill.is-live {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.rel-status-pill.is-offline {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.rel-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rel-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--red), #b80022);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.86rem;
+  box-shadow: 0 6px 18px rgba(228, 0, 43, 0.3);
+  transition: 0.2s;
+}
+
+.rel-print-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* ---------- Barra de Controles / Modos ---------- */
+.rel-controls-bar {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.rel-controls-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rel-mode-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rel-mode-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.rel-mode-tab:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--red) 50%, var(--line));
+}
+
+.rel-mode-tab.active {
+  background: var(--red);
+  color: #ffffff;
+  border-color: var(--red);
+}
+
+.rel-filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rel-select-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.rel-select {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.rel-checkbox-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* ---------- Documento Principal ---------- */
+.rel-main {
+  padding: 24px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rel-doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.rel-doc-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rel-doc-logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.rel-doc-logo span {
+  color: var(--red);
+}
+
+.rel-doc-institution {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.rel-doc-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.rel-doc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ---------- KPIs ---------- */
+.rel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.rel-kpi-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.rel-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.rel-kpi-value {
+  font-size: 1.55rem;
+  font-weight: 900;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rel-kpi-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- Seções / Tabelas do Relatório ---------- */
+.rel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rel-section-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.rel-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--card-2);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.rel-section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rel-badge-curso {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.rel-badge-curso.ds { background: #0a6cff; }
+.rel-badge-curso.eletroeletronica { background: #d97706; }
+.rel-badge-curso.mecatronica { background: #e4002b; }
+.rel-badge-curso.turma { background: #475569; }
+
+.rel-section-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.rel-section-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.rel-section-stats strong {
+  color: var(--text);
+}
+
+.rel-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.rel-table th {
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card-2) 60%, transparent);
+}
+
+.rel-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.rel-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.rel-table tbody tr:hover {
+  background: color-mix(in srgb, var(--card-2) 55%, transparent);
+}
+
+.rel-col-num,
+.rel-table th.rel-col-num {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rel-proj-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.rel-proj-id {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.rel-proj-members {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.rel-turma-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rel-score-pill {
+  display: inline-block;
+  min-width: 52px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--card-2);
+}
+
+.rel-score-pill.media {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.rel-score-pill.empty {
+  color: var(--muted);
+  font-weight: 600;
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+.rel-doc-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.76rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 820px) {
+  .rel-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rel-doc-meta {
+    text-align: left;
+  }
+}
+
+/* =====================================================================
+   ESTILOS DE IMPRESSÃO (A4 LIMPO EM PRETO E BRANCO / ALTO CONTRASTE)
+   ===================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 12mm 12mm;
+}
+
+@media print {
+  .no-print,
+  body.rel-body > .no-print {
+    display: none !important;
+  }
+
+  html,
+  body.rel-body {
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Sobrescreve a regra de style.css que oculta tudo fora de #projectPosterModal (especificidade 1,0,1) */
+  body.rel-body > #relMain.rel-main {
+    display: flex !important;
+    flex-direction: column !important;
+    visibility: visible !important;
+  }
+
+  .rel-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .rel-main {
+    padding: 0 !important;
+    gap: 12px !important;
+  }
+
+  .rel-doc-header {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10px 14px !important;
+    border-radius: 6px !important;
+  }
+
+  .rel-doc-institution,
+  .rel-doc-meta,
+  .rel-kpi-label,
+  .rel-kpi-sub,
+  .rel-section-stats,
+  .rel-proj-id,
+  .rel-proj-members,
+  .rel-doc-footer {
+    color: #475569 !important;
+  }
+
+  .rel-doc-title,
+  .rel-kpi-value,
+  .rel-section-title,
+  .rel-proj-name,
+  .rel-section-stats strong {
+    color: #0f172a !important;
+  }
+
+  .rel-kpi-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .rel-kpi-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 8px 10px !important;
+  }
+
+  .rel-kpi-value {
+    font-size: 13pt !important;
+  }
+
+  .rel-section-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .rel-section-card.page-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .rel-section-header {
+    background: #f1f5f9 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    padding: 8px 12px !important;
+  }
+
+  .rel-table {
+    font-size: 8.8pt !important;
+  }
+
+  .rel-table thead {
+    display: table-header-group;
+  }
+
+  .rel-table th {
+    background: #f8fafc !important;
+    color: #334155 !important;
+    border-bottom: 1.5px solid #94a3b8 !important;
+    padding: 6px 8px !important;
+  }
+
+  .rel-table td {
+    padding: 6px 8px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+  }
+
+  .rel-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .rel-turma-tag {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+
+  .rel-score-pill {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    padding: 2px 6px !important;
+  }
+
+  .rel-score-pill.media {
+    background: #ecfdf5 !important;
+    border: 1px solid #6ee7b7 !important;
+    color: #065f46 !important;
+  }
+
+  .rel-score-pill.empty {
+    background: transparent !important;
+    border: 1px dashed #cbd5e1 !important;
+    color: #64748b !important;
+  }
+}

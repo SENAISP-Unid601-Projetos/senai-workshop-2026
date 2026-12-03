@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI Workshop 2026 — Relatório de Avaliações</title>
+  <meta name="description"
+    content="Relatório completo de notas e avaliações dos projetos do Workshop SENAI São Carlos 2026, com versões Geral, por Turma e por Curso preparadas para impressão.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4.3">
+  <link rel="stylesheet" href="css/relatorio.css?v=1.1">
+</head>
+
+<body class="rel-body" data-page="relatorio">
+  <!-- Cabeçalho Interativo (oculto na impressão) -->
+  <header class="rel-header no-print">
+    <div class="rel-container rel-header-inner">
+      <div class="rel-brand">
+        <a class="logo" href="index.html" title="SENAI Workshop 2026">SEN<span>AI</span></a>
+        <div class="rel-title-group">
+          <h1>Relatório de Avaliações • Workshop 2026</h1>
+          <p>Listagem oficial das 3 áreas, turmas, projetos e notas para impressão</p>
+        </div>
+      </div>
+
+      <div class="rel-header-actions">
+        <span class="rel-status-pill" id="relStatusPill">
+          <span class="rel-status-dot" aria-hidden="true"></span>
+          <span id="relStatusText">Carregando notas...</span>
+        </span>
+
+        <button type="button" class="btn-ghost" id="relRefreshBtn" title="Atualizar notas do Google Sheets">
+          🔄 Atualizar Notas
+        </button>
+
+        <button type="button" class="btn-ghost" id="relThemeBtn" title="Alternar tema claro/escuro">
+          Tema ☀
+        </button>
+
+        <a href="dashboard.html" class="btn-ghost">🏆 Rankings</a>
+        <a href="index.html" class="btn-ghost">← Voltar ao Site</a>
+
+        <button type="button" class="rel-print-btn" id="relPrintBtn">
+          🖨️ Imprimir Relatório
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Modos e Filtros do Relatório -->
+    <div class="rel-controls-bar">
+      <div class="rel-container rel-controls-inner">
+        <div class="rel-mode-tabs" role="tablist" aria-label="Tipo de relatório">
+          <button type="button" class="rel-mode-tab active" data-mode="geral" role="tab" aria-selected="true">
+            📋 Relatório Geral
+          </button>
+          <button type="button" class="rel-mode-tab" data-mode="turma" role="tab" aria-selected="false">
+            👥 Relatório por Turma
+          </button>
+          <button type="button" class="rel-mode-tab" data-mode="curso" role="tab" aria-selected="false">
+            🎓 Relatório por Curso
+          </button>
+        </div>
+
+        <div class="rel-filter-controls">
+          <label class="rel-select-group" id="relSubFilterWrap" style="display: none;">
+            <span id="relSubFilterLabel">Filtrar:</span>
+            <select id="relSubFilterSelect" class="rel-select"></select>
+          </label>
+
+          <label class="rel-select-group">
+            <span>Ordenar:</span>
+            <select id="relSortSelect" class="rel-select">
+              <option value="nota">Maior Média</option>
+              <option value="codigo">Ordem dos Projetos (ID)</option>
+              <option value="nome">Ordem Alfabética (A–Z)</option>
+            </select>
+          </label>
+
+          <label class="rel-checkbox-group">
+            <input type="checkbox" id="relShowMembersChk" checked>
+            <span>Mostrar integrantes</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área Imprimível do Relatório -->
+  <main class="rel-container rel-main" id="relMain">
+    <!-- Cabeçalho Oficial de Impressão (visível apenas na impressão / topo do documento) -->
+    <section class="rel-doc-header">
+      <div class="rel-doc-brand">
+        <div class="rel-doc-logo">SEN<span>AI</span></div>
+        <div>
+          <div class="rel-doc-institution">Faculdade de Tecnologia e Escola SENAI Antonio Adolpho Lobbe · São Carlos/SP</div>
+          <h2 class="rel-doc-title" id="relDocTitle">Relatório Geral de Avaliações — Workshop SENAI 2026</h2>
+        </div>
+      </div>
+      <div class="rel-doc-meta">
+        <div><strong>Escopo:</strong> <span id="relDocScope">Geral (Todos os Cursos e Turmas)</span></div>
+        <div><strong>Emissão:</strong> <span id="relDocTimestamp">--/--/---- --:--</span></div>
+      </div>
+    </section>
+
+    <!-- Resumo Geral (KPIs) -->
+    <section class="rel-kpi-grid" id="relKpiGrid"></section>
+
+    <!-- Conteúdo das Tabelas / Seções -->
+    <section id="relContent" class="rel-content"></section>
+
+    <!-- Rodapé Oficial de Impressão -->
+    <footer class="rel-doc-footer">
+      <span>Workshop SENAI 2026 — Critérios avaliados: Apresentação (0–5) e Ideia / Solução Técnica (0–5)</span>
+      <span id="relDocFooterPage">SENAI São Carlos • Documento gerado eletronicamente</span>
+    </footer>
+  </main>
+
+  <script src="js/data.js?v=5.5"></script>
+  <script src="js/relatorio.js?v=1.0"></script>
+</body>
+
+</html>

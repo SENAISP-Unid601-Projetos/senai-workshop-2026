@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI Workshop 2026 — Bento Grid</title>
+  <meta name="description" content="Workshop SENAI 2026 — Projetos de Desenvolvimento de Sistemas, Eletroeletrônica e Mecatrônica do SENAI São Carlos.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout-bento.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('senai-bento-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="bento-container topbar-inner">
+      <a href="#topo" class="brand" aria-label="SENAI Workshop 2026">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">SENAI</span>
+          <span class="brand-tag" id="brand-year">WORKSHOP 2026</span>
+        </span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Navegação principal">
+        <a href="#topo" class="nav-link">Visão Geral</a>
+        <a href="#cursos" class="nav-link">Cursos</a>
+        <a href="#projetos" class="nav-link">Projetos</a>
+        <a href="#localizacao" class="nav-link">Localização</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <label class="layout-switcher" title="Alternar interface visual">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <select id="layout-switcher-select" class="layout-switcher-select" aria-label="Alternar interface visual">
+            <option value="index.html">Padrão</option>
+            <option value="layout-bento.html" selected>Bento Grid</option>
+            <option value="layout-cyber.html">Cyber-HUD</option>
+            <option value="layout-editorial.html">Editorial Suíço</option>
+          </select>
+        </label>
+
+        <button type="button" class="search-shortcut-btn" id="focus-search-btn" title="Buscar projetos">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar</span>
+          <kbd>/</kbd>
+        </button>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro ou escuro">
+          <span id="theme-icon" aria-hidden="true"></span>
+          <span id="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero Bento Grid -->
+    <section class="hero-section">
+      <div class="bento-container">
+        <div class="hero-bento">
+          <!-- Main Hero Manifesto Tile -->
+          <div class="bento-tile tile-hero">
+            <div>
+              <div class="hero-eyebrow">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="hero-eyebrow-text">SÃO CARLOS · SP · EDIÇÃO 2026</span>
+              </div>
+              <h1 class="hero-title">
+                Workshop <span class="accent">SENAI</span> <span id="hero-year">2026</span>
+              </h1>
+              <p class="hero-subtitle">
+                Mostra de projetos aplicados desenvolvidos pelos estudantes de Desenvolvimento de Sistemas, Eletroeletrônica e Mecatrônica — tecnologia, automação e inovação industrial em prática.
+              </p>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="#projetos" class="btn btn-primary" id="hero-explore-btn">
+                <span>Explorar Projetos</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#localizacao" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Local e Horários</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Live Stats Tile -->
+          <div class="bento-tile tile-stats">
+            <span class="tile-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              Números ao Vivo
+            </span>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-value" id="stat-projects">--</div>
+                <div class="stat-desc">Projetos reais</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="stat-courses">--</div>
+                <div class="stat-desc">Cursos técnicos</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="stat-students">--</div>
+                <div class="stat-desc">Alunos autores</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-value" id="stat-turmas">--</div>
+                <div class="stat-desc">Turmas ativas</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Date & Schedule Tile -->
+          <div class="bento-tile tile-schedule">
+            <span class="tile-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Data e Horário
+            </span>
+
+            <div>
+              <div class="schedule-date" id="event-date">--</div>
+              <div class="schedule-meta" style="margin-top: 8px;">
+                <div class="schedule-meta-row" id="event-weekdays">--</div>
+                <div class="schedule-meta-row" id="event-hours">--</div>
+              </div>
+            </div>
+
+            <div class="schedule-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Entrada gratuita · Aberto ao público</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Summary Bento Row -->
+    <section class="courses-section" id="cursos">
+      <div class="bento-container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Cursos Participantes</h2>
+            <p class="section-subtitle">Clique em um curso para filtrar instantaneamente a galeria de projetos.</p>
+          </div>
+        </div>
+        <div class="courses-bento" id="courses-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Gallery & Interactive Filter Dock -->
+    <section class="projects-section" id="projetos">
+      <div class="bento-container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Galeria de Projetos</h2>
+            <p class="section-subtitle">Busque por nome, tecnologia, integrante ou filtre por curso, turma e dia de apresentação.</p>
+          </div>
+        </div>
+
+        <div class="bento-tile filter-dock">
+          <div class="filter-row-top">
+            <div class="search-box">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="search-input" class="sr-only">Buscar projetos</label>
+              <input type="search" id="search-input" class="search-input" placeholder="Buscar projeto, integrante, turma ou palavra-chave..." autocomplete="off">
+              <button type="button" id="search-clear" class="search-clear" aria-label="Limpar busca" hidden>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="select-wrap">
+              <label for="turma-select" class="sr-only">Filtrar por turma</label>
+              <select id="turma-select" class="filter-select" aria-label="Filtrar por turma">
+                <option value="all">Todas as turmas</option>
+              </select>
+              <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="select-wrap">
+              <label for="day-select" class="sr-only">Filtrar por dia de apresentação</label>
+              <select id="day-select" class="filter-select" aria-label="Filtrar por dia de apresentação">
+                <option value="all">Todos os dias</option>
+              </select>
+              <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="filter-row-bottom">
+            <div class="filter-pills" id="course-pills" role="tablist" aria-label="Filtrar por curso"></div>
+
+            <div class="filter-status">
+              <span id="results-count">Carregando projetos...</span>
+              <button type="button" id="reset-filters-btn" class="reset-filters-btn" hidden>Limpar filtros</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Venue & Location Bento -->
+    <section class="location-section" id="localizacao">
+      <div class="bento-container">
+        <div class="location-bento">
+          <div class="bento-tile tile-venue">
+            <div>
+              <span class="tile-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Localização do Evento
+              </span>
+              <h2 class="venue-title" id="venue-name">--</h2>
+            </div>
+
+            <div class="venue-details">
+              <div class="venue-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span id="venue-address">--</span>
+              </div>
+              <div class="venue-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="venue-hours">--</span>
+              </div>
+            </div>
+
+            <div>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="venue-maps-btn">
+                <span>Abrir no Google Maps</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="bento-tile tile-map">
+            <iframe id="venue-map-iframe" title="Mapa do SENAI São Carlos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="bento-container footer-inner">
+      <div>
+        <strong id="footer-brand">SENAI Workshop 2026</strong> · <span id="footer-local">SENAI São Carlos</span>
+      </div>
+      <div class="footer-devs" id="footer-devs"></div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog" role="document">
+      <div class="modal-scroll" id="modal-scroll">
+        <div class="modal-hero" id="modal-hero">
+          <button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes do projeto">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <div id="modal-media-slot" style="width: 100%; height: 100%;"></div>
+        </div>
+
+        <div class="modal-content">
+          <div>
+            <div class="modal-badges" id="modal-badges"></div>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-subtitle" id="modal-subtitle"></p>
+          </div>
+
+          <p class="modal-description" id="modal-description"></p>
+
+          <div class="modal-bento-grid">
+            <div class="modal-bento-card">
+              <span class="tile-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span id="modal-members-title">Integrantes</span>
+              </span>
+              <div class="member-list" id="modal-members"></div>
+            </div>
+
+            <div class="modal-bento-card">
+              <span class="tile-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Agenda de Apresentação
+              </span>
+              <div class="presentation-list" id="modal-presentations"></div>
+            </div>
+          </div>
+
+          <div class="modal-actions" id="modal-actions"></div>
+        </div>
+      </div>
+
+      <div class="modal-nav-footer">
+        <button type="button" class="modal-nav-btn" id="modal-prev">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Anterior</span>
+        </button>
+        <span class="modal-nav-counter" id="modal-counter">1 / 1</span>
+        <button type="button" class="modal-nav-btn" id="modal-next">
+          <span>Próximo</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dados reais do projeto -->
+  <script src="js/data.js?v=5.5"></script>
+
+  <!-- Lógica do Bento Grid Moderno -->
+  <script>
+    (function () {
+      'use strict';
+
+      var SITE = window.SITE || {};
+      var COURSE_ORDER = ['ds', 'eletroeletronica', 'mecatronica'];
+      var COURSE_SHORT = {
+        ds: 'DS',
+        eletroeletronica: 'Eletroeletrônica',
+        mecatronica: 'Mecatrônica'
+      };
+
+      var state = {
+        course: 'all',
+        turma: 'all',
+        day: 'all',
+        query: '',
+        filteredProjects: [],
+        activeProjectIndex: -1
+      };
+
+      var lastFocusedEl = null;
+
+      /* ---------- Utilitários ---------- */
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function safeUrl(url) {
+        if (typeof url !== 'string') return '';
+        var trimmed = url.trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+      }
+
+      function getPtText(field) {
+        if (!field) return '';
+        if (typeof field === 'string') return field;
+        return field.pt || field.en || '';
+      }
+
+      function getMembers(project) {
+        if (Array.isArray(project.integrantes)) {
+          return project.integrantes
+            .map(function (m) { return String(m || '').trim(); })
+            .filter(Boolean);
+        }
+        if (typeof project.integrantes === 'string' && project.integrantes.trim()) {
+          return project.integrantes
+            .split(',')
+            .map(function (m) { return m.trim(); })
+            .filter(Boolean);
+        }
+        return [];
+      }
+
+      function getMemberCount(project) {
+        var list = getMembers(project);
+        if (list.length > 0) return list.length;
+        return Number(project.alunos) || 0;
+      }
+
+      function getInitials(name) {
+        var parts = String(name || '')
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        if (parts.length === 0) return 'SN';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function buildFallbackMarkup(project) {
+        var courseKey = project.courseKey;
+        var initials = getInitials(project.nome);
+        var label = COURSE_SHORT[courseKey] || project.courseName;
+        return (
+          '<div class="project-fallback project-fallback--' + escapeHtml(courseKey) + '">' +
+            '<div class="project-fallback-monogram">' + escapeHtml(initials) + '</div>' +
+            '<span class="project-fallback-label">' + escapeHtml(label) + '</span>' +
+          '</div>'
+        );
+      }
+
+      /* ---------- Normalização dos Dados ---------- */
+      var courses = [];
+      var allProjects = [];
+
+      var rawCursos = SITE.cursos || {};
+      var keys = COURSE_ORDER.filter(function (k) { return Boolean(rawCursos[k]); });
+      Object.keys(rawCursos).forEach(function (k) {
+        if (keys.indexOf(k) === -1) keys.push(k);
+      });
+
+      keys.forEach(function (courseKey) {
+        var c = rawCursos[courseKey];
+        if (!c) return;
+        var courseName = getPtText(c.nome) || courseKey;
+        var courseDesc = getPtText(c.descricao);
+        var turmaSet = {};
+        var list = Array.isArray(c.projetos) ? c.projetos : [];
+
+        list.forEach(function (p) {
+          if (p.turma) turmaSet[p.turma] = true;
+          var members = getMembers(p);
+          var presentations = Array.isArray(p.apresentacao) ? p.apresentacao : [];
+          var searchBlob = normalizeText([
+            p.nome,
+            p.subtitulo,
+            p.descricao,
+            p.turma,
+            courseName,
+            members.join(' ')
+          ].join(' '));
+
+          allProjects.push({
+            id: p.id || '',
+            nome: p.nome || 'Projeto sem título',
+            turma: p.turma || '',
+            integrantes: members,
+            memberCount: getMemberCount(p),
+            subtitulo: p.subtitulo || '',
+            descricao: p.descricao || '',
+            imagem: p.imagem || '',
+            apresentacao: presentations,
+            landing: safeUrl(p.landing),
+            funcionamento: safeUrl(p.funcionamento),
+            comercial: safeUrl(p.comercial),
+            courseKey: courseKey,
+            courseName: courseName,
+            searchBlob: searchBlob
+          });
+        });
+
+        courses.push({
+          key: courseKey,
+          nome: courseName,
+          turmaLabel: getPtText(c.turma),
+          descricao: courseDesc,
+          imagem: c.imagem || '',
+          turmas: Object.keys(turmaSet),
+          projectCount: list.length
+        });
+      });
+
+      /* ---------- Tema Claro / Escuro ---------- */
+      var themeToggleBtn = document.getElementById('theme-toggle');
+      var themeIconEl = document.getElementById('theme-icon');
+      var themeLabelEl = document.getElementById('theme-label');
+
+      var SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+      var MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+      function syncThemeUi() {
+        var current = document.documentElement.getAttribute('data-theme') || 'dark';
+        if (current === 'light') {
+          themeIconEl.innerHTML = SUN_SVG;
+          themeLabelEl.textContent = 'Claro';
+          themeToggleBtn.setAttribute('aria-pressed', 'false');
+        } else {
+          themeIconEl.innerHTML = MOON_SVG;
+          themeLabelEl.textContent = 'Escuro';
+          themeToggleBtn.setAttribute('aria-pressed', 'true');
+        }
+      }
+
+      themeToggleBtn.addEventListener('click', function () {
+        var current = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('senai-bento-theme', next);
+        } catch (e) {}
+        syncThemeUi();
+      });
+
+      syncThemeUi();
+
+      /* ---------- Preenchimento do Hero, Estatísticas e Local ---------- */
+      function renderEventAndStats() {
+        var ano = SITE.ano || 2026;
+        var evento = SITE.evento || {};
+
+        document.getElementById('brand-year').textContent = 'WORKSHOP ' + ano;
+        document.getElementById('hero-year').textContent = String(ano);
+        document.getElementById('hero-eyebrow-text').textContent = 'SÃO CARLOS · SP · EDIÇÃO ' + ano;
+        document.getElementById('hero-explore-btn').querySelector('span').textContent =
+          'Explorar ' + allProjects.length + ' Projetos';
+
+        var totalStudents = allProjects.reduce(function (acc, p) {
+          return acc + p.memberCount;
+        }, 0);
+
+        var allTurmas = {};
+        allProjects.forEach(function (p) {
+          if (p.turma) allTurmas[p.turma] = true;
+        });
+
+        document.getElementById('stat-projects').textContent = String(allProjects.length);
+        document.getElementById('stat-courses').textContent = String(courses.length);
+        document.getElementById('stat-students').textContent = String(totalStudents);
+        document.getElementById('stat-turmas').textContent = String(Object.keys(allTurmas).length);
+
+        document.getElementById('event-date').textContent = evento.data || SITE.data || '';
+        document.getElementById('event-weekdays').textContent = getPtText(evento.diasSemana);
+        document.getElementById('event-hours').textContent = evento.horario || '';
+
+        document.getElementById('venue-name').textContent = evento.local || 'SENAI São Carlos';
+        document.getElementById('venue-address').textContent = evento.endereco || '';
+        document.getElementById('venue-hours').textContent = evento.horario || '';
+
+        var mapsBtn = document.getElementById('venue-maps-btn');
+        var mapsUrl = safeUrl(evento.mapsUrl);
+        if (mapsUrl) {
+          mapsBtn.href = mapsUrl;
+        } else {
+          mapsBtn.hidden = true;
+        }
+
+        var mapIframe = document.getElementById('venue-map-iframe');
+        var embedUrl = safeUrl(evento.mapsEmbedUrl);
+        if (embedUrl) {
+          mapIframe.src = embedUrl;
+        } else {
+          mapIframe.parentElement.style.display = 'none';
+        }
+
+        document.getElementById('footer-brand').textContent = 'SENAI Workshop ' + ano;
+        document.getElementById('footer-local').textContent = evento.local || 'SENAI São Carlos';
+
+        var footerDevs = document.getElementById('footer-devs');
+        var devs = (SITE.equipe && Array.isArray(SITE.equipe.devs)) ? SITE.equipe.devs : [];
+        if (devs.length > 0) {
+          footerDevs.innerHTML =
+            '<span>Desenvolvido por</span>' +
+            devs.map(function (dev) {
+              var gh = safeUrl(dev.github);
+              var name = escapeHtml(dev.nome);
+              if (gh) {
+                return '<a class="dev-link" href="' + escapeHtml(gh) + '" target="_blank" rel="noopener noreferrer">' + name + '</a>';
+              }
+              return '<span class="dev-link">' + name + '</span>';
+            }).join('');
+        }
+      }
+
+      /* ---------- Cards dos 3 Cursos ---------- */
+      function renderCourses() {
+        var container = document.getElementById('courses-grid');
+        container.innerHTML = courses.map(function (c) {
+          var isActive = state.course === c.key;
+          var turmasHtml = c.turmas.map(function (t) {
+            return '<span class="turma-tag">' + escapeHtml(t) + '</span>';
+          }).join('');
+
+          var imgHtml = c.imagem
+            ? '<img class="course-tile-bg" src="' + escapeHtml(c.imagem) + '" alt="" loading="lazy" onerror="this.remove()">'
+            : '';
+
+          return (
+            '<button type="button" class="bento-tile bento-tile--interactive course-tile' + (isActive ? ' is-active' : '') + '" data-course-card="' + escapeHtml(c.key) + '">' +
+              imgHtml +
+              '<div class="course-tile-content">' +
+                '<div class="course-tile-top">' +
+                  '<span class="course-pill course-pill--' + escapeHtml(c.key) + '">' +
+                    '<span class="course-dot" aria-hidden="true"></span>' +
+                    escapeHtml(COURSE_SHORT[c.key] || c.nome) +
+                  '</span>' +
+                  '<span class="course-count">' + c.projectCount + ' projetos</span>' +
+                '</div>' +
+                '<div>' +
+                  '<h3 class="course-name">' + escapeHtml(c.nome) + '</h3>' +
+                  '<p class="course-desc">' + escapeHtml(c.descricao) + '</p>' +
+                '</div>' +
+                '<div class="course-tile-footer">' +
+                  '<div class="course-turmas">' + turmasHtml + '</div>' +
+                  '<span class="course-cta">' + (isActive ? 'Selecionado' : 'Filtrar →') + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-course-card]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-course-card');
+            state.course = (state.course === key) ? 'all' : key;
+            state.turma = 'all';
+            updateAll();
+            document.getElementById('projetos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      /* ---------- Filtros: Pills de Curso, Select de Turma e Dia ---------- */
+      function renderCoursePills() {
+        var container = document.getElementById('course-pills');
+        var pills = [
+          { key: 'all', label: 'Todos', count: allProjects.length }
+        ].concat(courses.map(function (c) {
+          return { key: c.key, label: c.nome, count: c.projectCount };
+        }));
+
+        container.innerHTML = pills.map(function (item) {
+          var active = state.course === item.key;
+          var dot = item.key !== 'all'
+            ? '<span class="course-dot media-badge-dot--' + escapeHtml(item.key) + '" aria-hidden="true"></span>'
+            : '';
+          return (
+            '<button type="button" role="tab" aria-selected="' + active + '" class="filter-pill' + (active ? ' is-active' : '') + '" data-course-pill="' + escapeHtml(item.key) + '">' +
+              dot +
+              '<span>' + escapeHtml(item.label) + '</span>' +
+              '<span class="filter-pill-count">' + item.count + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-course-pill]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.course = btn.getAttribute('data-course-pill');
+            state.turma = 'all';
+            updateAll();
+          });
+        });
+      }
+
+      function populateTurmaSelect() {
+        var select = document.getElementById('turma-select');
+        var turmaMap = {};
+        allProjects.forEach(function (p) {
+          if (state.course !== 'all' && p.courseKey !== state.course) return;
+          if (p.turma) turmaMap[p.turma] = (turmaMap[p.turma] || 0) + 1;
+        });
+
+        var turmas = Object.keys(turmaMap).sort();
+        if (state.turma !== 'all' && !turmaMap[state.turma]) {
+          state.turma = 'all';
+        }
+
+        select.innerHTML =
+          '<option value="all">Todas as turmas</option>' +
+          turmas.map(function (t) {
+            return '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + ' (' + turmaMap[t] + ')</option>';
+          }).join('');
+        select.value = state.turma;
+      }
+
+      function populateDaySelect() {
+        var select = document.getElementById('day-select');
+        var dayMap = {};
+        allProjects.forEach(function (p) {
+          p.apresentacao.forEach(function (slot) {
+            if (slot && slot.data) {
+              dayMap[slot.data] = (dayMap[slot.data] || 0) + 1;
+            }
+          });
+        });
+
+        var days = Object.keys(dayMap).sort();
+        select.innerHTML =
+          '<option value="all">Todos os dias</option>' +
+          days.map(function (d) {
+            return '<option value="' + escapeHtml(d) + '">Dia ' + escapeHtml(d) + ' (' + dayMap[d] + ')</option>';
+          }).join('');
+        select.value = state.day;
+      }
+
+      /* ---------- Filtragem e Renderização da Galeria ---------- */
+      function computeFilteredProjects() {
+        var q = normalizeText(state.query);
+        return allProjects.filter(function (p) {
+          if (state.course !== 'all' && p.courseKey !== state.course) return false;
+          if (state.turma !== 'all' && p.turma !== state.turma) return false;
+          if (state.day !== 'all') {
+            var hasDay = p.apresentacao.some(function (s) { return s && s.data === state.day; });
+            if (!hasDay) return false;
+          }
+          if (q && p.searchBlob.indexOf(q) === -1) return false;
+          return true;
+        });
+      }
+
+      function renderProjects() {
+        state.filteredProjects = computeFilteredProjects();
+        var grid = document.getElementById('projects-grid');
+        var resultsCount = document.getElementById('results-count');
+        var resetBtn = document.getElementById('reset-filters-btn');
+
+        var total = allProjects.length;
+        var shown = state.filteredProjects.length;
+        resultsCount.textContent = 'Exibindo ' + shown + ' de ' + total + ' projetos';
+
+        var hasActiveFilter = state.course !== 'all' || state.turma !== 'all' || state.day !== 'all' || state.query.trim() !== '';
+        resetBtn.hidden = !hasActiveFilter;
+
+        if (shown === 0) {
+          grid.innerHTML =
+            '<div class="bento-tile empty-state">' +
+              '<div class="empty-state-icon" aria-hidden="true">' +
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+              '</div>' +
+              '<h3>Nenhum projeto encontrado</h3>' +
+              '<p>Tente ajustar os termos da busca ou limpar os filtros de curso, turma e dia de apresentação.</p>' +
+              '<button type="button" class="btn btn-secondary" id="empty-reset-btn">Mostrar todos os projetos</button>' +
+            '</div>';
+          var emptyBtn = document.getElementById('empty-reset-btn');
+          if (emptyBtn) {
+            emptyBtn.addEventListener('click', resetFilters);
+          }
+          return;
+        }
+
+        grid.innerHTML = state.filteredProjects.map(function (p, index) {
+          var mediaInner = p.imagem
+            ? '<img src="' + escapeHtml(p.imagem) + '" alt="Capa do projeto ' + escapeHtml(p.nome) + '" loading="lazy" data-fallback-idx="' + index + '">'
+            : buildFallbackMarkup(p);
+
+          var linkIndicators = '';
+          if (p.landing) {
+            linkIndicators += '<span class="link-indicator link-indicator--active" title="Possui site"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>';
+          }
+          if (p.funcionamento || p.comercial) {
+            linkIndicators += '<span class="link-indicator link-indicator--active" title="Possui vídeo de apresentação"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></span>';
+          }
+
+          var membersText = p.memberCount === 1 ? '1 integrante' : p.memberCount + ' integrantes';
+
+          return (
+            '<article class="bento-tile bento-tile--interactive project-card" tabindex="0" role="button" aria-label="Abrir detalhes de ' + escapeHtml(p.nome) + '" data-project-idx="' + index + '">' +
+              '<div class="project-media">' +
+                mediaInner +
+                '<div class="project-media-badges">' +
+                  '<span class="media-badge">' +
+                    '<span class="course-dot media-badge-dot--' + escapeHtml(p.courseKey) + '" aria-hidden="true"></span>' +
+                    escapeHtml(COURSE_SHORT[p.courseKey] || p.courseName) +
+                  '</span>' +
+                  (p.turma ? '<span class="media-badge">' + escapeHtml(p.turma) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="project-body">' +
+                '<h3 class="project-title">' + escapeHtml(p.nome) + '</h3>' +
+                (p.subtitulo ? '<p class="project-subtitle">' + escapeHtml(p.subtitulo) + '</p>' : '') +
+                '<p class="project-excerpt">' + escapeHtml(p.descricao) + '</p>' +
+                '<div class="project-footer">' +
+                  '<div class="project-meta-left">' +
+                    '<span>' + escapeHtml(membersText) + '</span>' +
+                    '<span class="project-links-dots">' + linkIndicators + '</span>' +
+                  '</div>' +
+                  '<span class="project-open-cta">Detalhes →</span>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        /* Fallback elegante para imagens com erro de carregamento */
+        grid.querySelectorAll('img[data-fallback-idx]').forEach(function (img) {
+          img.addEventListener('error', function () {
+            var idx = Number(img.getAttribute('data-fallback-idx'));
+            var proj = state.filteredProjects[idx];
+            if (!proj || !img.parentElement) return;
+            var wrapper = document.createElement('div');
+            wrapper.innerHTML = buildFallbackMarkup(proj);
+            if (wrapper.firstChild) {
+              img.parentElement.replaceChild(wrapper.firstChild, img);
+            }
+          });
+        });
+
+        /* Clique e teclado nos cards */
+        grid.querySelectorAll('[data-project-idx]').forEach(function (card) {
+          var idx = Number(card.getAttribute('data-project-idx'));
+          card.addEventListener('click', function () {
+            openModal(idx);
+          });
+          card.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openModal(idx);
+            }
+          });
+        });
+      }
+
+      /* ---------- Modal de Detalhes ---------- */
+      var modalEl = document.getElementById('project-modal');
+      var modalCloseBtn = document.getElementById('modal-close');
+      var modalPrevBtn = document.getElementById('modal-prev');
+      var modalNextBtn = document.getElementById('modal-next');
+      var modalScrollEl = document.getElementById('modal-scroll');
+
+      function renderActionButton(label, url, isPrimary, iconSvg) {
+        if (url) {
+          return (
+            '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="btn ' + (isPrimary ? 'btn-primary' : 'btn-secondary') + '">' +
+              iconSvg +
+              '<span>' + escapeHtml(label) + '</span>' +
+            '</a>'
+          );
+        }
+        return (
+          '<span class="btn btn-disabled" aria-disabled="true">' +
+            iconSvg +
+            '<span>' + escapeHtml(label) + ' · Em breve</span>' +
+          '</span>'
+        );
+      }
+
+      function renderModalContent(index) {
+        var project = state.filteredProjects[index];
+        if (!project) return;
+        state.activeProjectIndex = index;
+
+        var mediaSlot = document.getElementById('modal-media-slot');
+        if (project.imagem) {
+          mediaSlot.innerHTML = '<img src="' + escapeHtml(project.imagem) + '" alt="Capa do projeto ' + escapeHtml(project.nome) + '" id="modal-cover-img">';
+          var coverImg = document.getElementById('modal-cover-img');
+          if (coverImg) {
+            coverImg.addEventListener('error', function () {
+              mediaSlot.innerHTML = buildFallbackMarkup(project);
+            });
+          }
+        } else {
+          mediaSlot.innerHTML = buildFallbackMarkup(project);
+        }
+
+        document.getElementById('modal-badges').innerHTML =
+          '<span class="course-pill course-pill--' + escapeHtml(project.courseKey) + '">' +
+            '<span class="course-dot" aria-hidden="true"></span>' +
+            escapeHtml(project.courseName) +
+          '</span>' +
+          (project.turma ? '<span class="turma-tag">' + escapeHtml(project.turma) + '</span>' : '') +
+          (project.id ? '<span class="turma-tag">#' + escapeHtml(project.id) + '</span>' : '');
+
+        document.getElementById('modal-title').textContent = project.nome;
+        document.getElementById('modal-subtitle').textContent = project.subtitulo;
+        document.getElementById('modal-description').textContent = project.descricao;
+
+        var membersTitle = document.getElementById('modal-members-title');
+        membersTitle.textContent = 'Integrantes (' + project.memberCount + ')';
+
+        var membersEl = document.getElementById('modal-members');
+        if (project.integrantes.length > 0) {
+          membersEl.innerHTML = project.integrantes.map(function (name) {
+            return (
+              '<span class="member-chip">' +
+                '<span class="member-avatar" aria-hidden="true">' + escapeHtml(getInitials(name)) + '</span>' +
+                '<span>' + escapeHtml(name) + '</span>' +
+              '</span>'
+            );
+          }).join('');
+        } else {
+          membersEl.innerHTML = '<span class="presentation-time">' + project.memberCount + ' integrantes participantes</span>';
+        }
+
+        var presEl = document.getElementById('modal-presentations');
+        if (project.apresentacao.length > 0) {
+          presEl.innerHTML = project.apresentacao.map(function (slot) {
+            return (
+              '<div class="presentation-item">' +
+                '<span class="presentation-date">' + escapeHtml(slot.data || 'Data a definir') + '</span>' +
+                '<span class="presentation-time">' + escapeHtml(slot.horario || '') + '</span>' +
+              '</div>'
+            );
+          }).join('');
+        } else {
+          presEl.innerHTML = '<span class="presentation-time">Consulte a programação no local do evento.</span>';
+        }
+
+        var ICON_GLOBE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>';
+        var ICON_CPU = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+        var ICON_SPARK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>';
+
+        document.getElementById('modal-actions').innerHTML =
+          renderActionButton('Visitar site', project.landing, true, ICON_GLOBE) +
+          renderActionButton('Funcionamento', project.funcionamento, false, ICON_CPU) +
+          renderActionButton('Comercial', project.comercial, false, ICON_SPARK);
+
+        var total = state.filteredProjects.length;
+        document.getElementById('modal-counter').textContent = (index + 1) + ' / ' + total;
+        modalPrevBtn.disabled = index <= 0;
+        modalNextBtn.disabled = index >= total - 1;
+        modalScrollEl.scrollTop = 0;
+      }
+
+      function openModal(index) {
+        if (index < 0 || index >= state.filteredProjects.length) return;
+        lastFocusedEl = document.activeElement;
+        renderModalContent(index);
+        modalEl.hidden = false;
+        requestAnimationFrame(function () {
+          modalEl.classList.add('is-open');
+        });
+        document.body.classList.add('modal-open');
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        modalEl.classList.remove('is-open');
+        document.body.classList.remove('modal-open');
+        setTimeout(function () {
+          if (!modalEl.classList.contains('is-open')) {
+            modalEl.hidden = true;
+          }
+        }, 220);
+        state.activeProjectIndex = -1;
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalEl.addEventListener('click', function (ev) {
+        if (ev.target === modalEl) closeModal();
+      });
+
+      modalPrevBtn.addEventListener('click', function () {
+        if (state.activeProjectIndex > 0) {
+          renderModalContent(state.activeProjectIndex - 1);
+        }
+      });
+
+      modalNextBtn.addEventListener('click', function () {
+        if (state.activeProjectIndex < state.filteredProjects.length - 1) {
+          renderModalContent(state.activeProjectIndex + 1);
+        }
+      });
+
+      /* ---------- Eventos de Busca, Filtros e Atalhos ---------- */
+      var searchInput = document.getElementById('search-input');
+      var searchClear = document.getElementById('search-clear');
+      var turmaSelect = document.getElementById('turma-select');
+      var daySelect = document.getElementById('day-select');
+      var resetFiltersBtn = document.getElementById('reset-filters-btn');
+      var focusSearchBtn = document.getElementById('focus-search-btn');
+
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value;
+        searchClear.hidden = state.query.length === 0;
+        renderProjects();
+      });
+
+      searchClear.addEventListener('click', function () {
+        state.query = '';
+        searchInput.value = '';
+        searchClear.hidden = true;
+        renderProjects();
+        searchInput.focus();
+      });
+
+      turmaSelect.addEventListener('change', function () {
+        state.turma = turmaSelect.value;
+        renderProjects();
+      });
+
+      daySelect.addEventListener('change', function () {
+        state.day = daySelect.value;
+        renderProjects();
+      });
+
+      function resetFilters() {
+        state.course = 'all';
+        state.turma = 'all';
+        state.day = 'all';
+        state.query = '';
+        searchInput.value = '';
+        searchClear.hidden = true;
+        daySelect.value = 'all';
+        updateAll();
+      }
+
+      resetFiltersBtn.addEventListener('click', resetFilters);
+
+      focusSearchBtn.addEventListener('click', function () {
+        document.getElementById('projetos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () { searchInput.focus(); }, 260);
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (!modalEl.hidden) {
+          if (ev.key === 'Escape') {
+            closeModal();
+          } else if (ev.key === 'ArrowLeft' && state.activeProjectIndex > 0) {
+            renderModalContent(state.activeProjectIndex - 1);
+          } else if (ev.key === 'ArrowRight' && state.activeProjectIndex < state.filteredProjects.length - 1) {
+            renderModalContent(state.activeProjectIndex + 1);
+          }
+          return;
+        }
+
+        var tag = document.activeElement ? document.activeElement.tagName : '';
+        var isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        if ((ev.key === '/' && !isTyping) || ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k')) {
+          ev.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+
+      function updateAll() {
+        renderCourses();
+        renderCoursePills();
+        populateTurmaSelect();
+        renderProjects();
+      }
+
+      /* ---------- Seletor de Interface ---------- */
+      var layoutSwitcherSelect = document.getElementById('layout-switcher-select');
+      if (layoutSwitcherSelect) {
+        layoutSwitcherSelect.addEventListener('change', function () {
+          if (this.value && this.value !== 'layout-bento.html') {
+            window.location.href = this.value;
+          }
+        });
+      }
+
+      /* ---------- Inicialização ---------- */
+      renderEventAndStats();
+      populateDaySelect();
+      updateAll();
+
+      /* Suporte opcional a deep-link (?projeto=ds-1) */
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var projectId = params.get('projeto');
+        if (projectId) {
+          var foundIdx = state.filteredProjects.findIndex(function (p) { return p.id === projectId; });
+          if (foundIdx !== -1) {
+            openModal(foundIdx);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+
+</html>

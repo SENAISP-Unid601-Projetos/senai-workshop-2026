@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI Workshop 2026 — Edição Editorial</title>
+  <meta name="description" content="Catálogo editorial dos projetos de inovação do SENAI Workshop 2026 — Desenvolvimento de Sistemas, Eletroeletrônica e Mecatrônica.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout-editorial.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('senai-editorial-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Top Issue Strip -->
+  <div class="issue-strip" aria-label="Informações da edição">
+    <div class="container issue-strip-inner">
+      <div class="issue-strip-group">
+        <span><span class="issue-dot" aria-hidden="true"></span>Edição <strong id="strip-ano">2026</strong></span>
+        <span class="issue-strip-hide-sm" id="strip-local">SENAI São Carlos · SP</span>
+      </div>
+      <div class="issue-strip-group">
+        <span id="strip-datas">01, 02 e 03 de Dezembro de 2026</span>
+        <span class="issue-strip-hide-sm" id="strip-total">40 Projetos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Masthead -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#topo" class="brand" aria-label="SENAI Workshop 2026 — Início">
+        <span class="brand-mark">SENAI</span>
+        <span class="brand-text">
+          <span class="brand-title">Workshop <span id="brand-ano">2026</span></span>
+          <span class="brand-sub">Revista de Inovação</span>
+        </span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Navegação principal">
+        <a href="#topo" class="nav-link">Capa</a>
+        <a href="#indice" class="nav-link">Índice</a>
+        <a href="#agenda" class="nav-link">Agenda</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <label class="layout-switcher" title="Alternar interface visual">
+          <span class="layout-switcher-tag" aria-hidden="true">Layout</span>
+          <select id="layout-switcher-select" class="layout-switcher-select" aria-label="Alternar interface visual">
+            <option value="index.html">Padrão</option>
+            <option value="layout-bento.html">Bento Grid</option>
+            <option value="layout-cyber.html">Cyber-HUD</option>
+            <option value="layout-editorial.html" selected>Editorial Suíço</option>
+          </select>
+        </label>
+
+        <button type="button" class="icon-btn" id="quick-search-btn" aria-label="Buscar projetos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar</span>
+          <span class="kbd-hint" aria-hidden="true">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Alternar modo claro e escuro" aria-pressed="false">
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-toggle-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Asymmetric Magazine Cover (Hero) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-editorial">
+          <div>
+            <div class="hero-kicker">
+              <span class="edition-pill">Mostra Tecnológica</span>
+              <span class="mono-label" id="hero-school">SENAI Antonio Adolpho Lobbe</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-headline">
+              Engenharia, <em>Código</em> &amp; Indústria 4.0<span class="accent-dot">.</span>
+            </h1>
+
+            <p class="hero-lead" id="hero-lead">
+              Três dias de projetos aplicados desenvolvidos pelos estudantes técnicos do SENAI São Carlos — reunindo software inteligente, sistemas eletroeletrônicos e automação mecatrônica em soluções reais para a indústria e a sociedade.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#catalogo" class="btn-primary">
+                <span>Explorar Catálogo Completo</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#agenda" class="btn-secondary">Ver Programação</a>
+            </div>
+          </div>
+
+          <div class="hero-meta-grid" aria-label="Resumo da edição">
+            <div class="meta-cell">
+              <span class="mono-label">Projetos em Mostra</span>
+              <span class="meta-value mono-num" id="stat-projects">40</span>
+              <span class="meta-sub" id="stat-courses">Em 3 cursos técnicos</span>
+            </div>
+            <div class="meta-cell">
+              <span class="mono-label">Estudantes Autores</span>
+              <span class="meta-value mono-num" id="stat-students">—</span>
+              <span class="meta-sub" id="stat-turmas">Equipes multidisciplinares</span>
+            </div>
+            <div class="meta-cell">
+              <span class="mono-label">Período do Evento</span>
+              <span class="meta-value-text" id="stat-dates">01, 02 e 03 de Dezembro</span>
+              <span class="meta-sub" id="stat-hours">Das 08h30 às 17h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cover Spotlight (Dynamic Featured Project) -->
+        <aside class="spotlight-card" aria-label="Projeto em destaque na capa">
+          <div class="spotlight-header">
+            <span class="spotlight-tag">
+              <span class="issue-dot" aria-hidden="true"></span>
+              Matéria de Capa
+            </span>
+            <button type="button" class="spotlight-cycle-btn" id="spotlight-next-btn" aria-label="Ver próximo projeto em destaque">
+              <span>Próximo Destaque</span>
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+
+          <div class="spotlight-media" id="spotlight-media"></div>
+
+          <div class="spotlight-body">
+            <div class="spotlight-meta">
+              <span class="course-pill" id="spotlight-course"></span>
+              <span class="card-turma" id="spotlight-turma"></span>
+            </div>
+            <h2 class="spotlight-title" id="spotlight-title">—</h2>
+            <p class="spotlight-subtitle" id="spotlight-subtitle">—</p>
+            <p class="spotlight-desc" id="spotlight-desc"></p>
+
+            <div class="spotlight-footer">
+              <span class="mono-label" id="spotlight-team"></span>
+              <button type="button" class="text-link-cta" id="spotlight-open-btn">
+                <span>Ler Dossiê Completo</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Numbered Course Index (01 - 03) -->
+    <section id="indice" class="section-block" aria-labelledby="indice-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Índice Editorial · 01 — 03</div>
+            <h2 id="indice-title" class="section-title">Três Áreas de Inovação</h2>
+          </div>
+          <p class="section-subtitle">
+            Selecione um curso técnico abaixo para filtrar imediatamente o catálogo pelos projetos da respectiva área.
+          </p>
+        </div>
+
+        <div class="course-index-grid" id="course-index-grid"></div>
+      </div>
+    </section>
+
+    <!-- Event Timeline / Agenda -->
+    <section id="agenda" class="section-block" aria-labelledby="agenda-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Programação Oficial</div>
+            <h2 id="agenda-title" class="section-title">Agenda &amp; Visitação</h2>
+          </div>
+          <p class="section-subtitle">
+            Cronograma consolidado a partir dos horários reais de apresentação de cada equipe expositora.
+          </p>
+        </div>
+
+        <div class="agenda-layout">
+          <div class="timeline-list" id="timeline-list" aria-label="Linha do tempo das apresentações"></div>
+
+          <aside class="venue-card" aria-label="Local do evento">
+            <span class="mono-label">Sede da Mostra</span>
+            <h3 class="venue-title" id="venue-local">—</h3>
+            <ul class="venue-detail-list">
+              <li>
+                <span class="mono-label">Endereço</span>
+                <span class="venue-detail-value" id="venue-endereco">—</span>
+              </li>
+              <li>
+                <span class="mono-label">Datas</span>
+                <span class="venue-detail-value" id="venue-datas">—</span>
+              </li>
+              <li>
+                <span class="mono-label">Dias da Semana</span>
+                <span class="venue-detail-value" id="venue-dias">—</span>
+              </li>
+              <li>
+                <span class="mono-label">Horário Geral</span>
+                <span class="venue-detail-value" id="venue-horario">—</span>
+              </li>
+            </ul>
+            <a id="venue-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span>Abrir no Google Maps</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Catalog -->
+    <section id="catalogo" class="section-block" aria-labelledby="catalogo-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Catálogo Completo</div>
+            <h2 id="catalogo-title" class="section-title">Projetos Expositores</h2>
+          </div>
+          <p class="section-subtitle">
+            Pesquise por título, tecnologia, turma ou integrante. Clique em qualquer cartão para abrir o dossiê completo.
+          </p>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="catalog-toolbar" role="region" aria-label="Filtros do catálogo">
+          <div class="toolbar-top">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="search-input" class="sr-only">Buscar projetos por nome, descrição, turma ou integrante</label>
+              <input type="search" id="search-input" class="search-input" placeholder="Buscar por projeto, tecnologia, turma ou integrante..." autocomplete="off">
+              <button type="button" id="search-clear-btn" class="search-clear" aria-label="Limpar busca" hidden>&times;</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <label for="turma-select" class="sr-only">Filtrar por turma</label>
+              <select id="turma-select" class="select-control" aria-label="Filtrar por turma">
+                <option value="all">Todas as turmas</option>
+              </select>
+
+              <label for="day-select" class="sr-only">Filtrar por dia de apresentação</label>
+              <select id="day-select" class="select-control" aria-label="Filtrar por dia de apresentação">
+                <option value="all">Todos os dias</option>
+              </select>
+
+              <div class="view-toggle" role="group" aria-label="Modo de exibição">
+                <button type="button" class="view-btn is-active" id="view-grid-btn" aria-pressed="true">Grade</button>
+                <button type="button" class="view-btn" id="view-list-btn" aria-pressed="false">Índice</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar-bottom">
+            <div class="filter-tabs" id="course-filter-tabs" role="tablist" aria-label="Filtrar por curso"></div>
+
+            <div class="results-meta">
+              <span id="results-count" aria-live="polite">40 de 40 projetos</span>
+              <button type="button" id="reset-filters-btn" class="reset-link" hidden>Limpar filtros</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects Container -->
+        <div id="projects-container" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Colophon / Editorial Footer -->
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 1rem;">
+            <span class="brand-mark">SENAI</span>
+            <span class="brand-text">
+              <span class="brand-title">Workshop <span id="footer-ano">2026</span></span>
+              <span class="brand-sub">Edição Editorial</span>
+            </span>
+          </div>
+          <p class="colophon-text" id="footer-local">
+            Faculdade de Tecnologia e Escola SENAI Antonio Adolpho Lobbe — São Carlos, SP.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="colophon-heading">Informações do Evento</h3>
+          <p class="colophon-text" id="footer-event-info"></p>
+        </div>
+
+        <div>
+          <h3 class="colophon-heading">Expediente &amp; Desenvolvimento</h3>
+          <ul class="dev-list" id="footer-devs"></ul>
+        </div>
+      </div>
+
+      <div class="colophon-bottom">
+        <span>SENAI São Carlos · Mostra de Projetos Técnicos</span>
+        <span id="footer-colophon-stats">Design Editorial Suíço</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Editorial Dossier Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer-panel" id="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-topbar">
+      <div class="drawer-nav-group">
+        <span class="card-index" id="drawer-index">01 / 40</span>
+        <button type="button" class="drawer-close-btn" id="drawer-prev-btn" aria-label="Projeto anterior">← Anterior</button>
+        <button type="button" class="drawer-close-btn" id="drawer-next-btn" aria-label="Próximo projeto">Próximo →</button>
+      </div>
+      <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Fechar dossiê">Fechar ✕</button>
+    </div>
+
+    <div class="drawer-scroll" id="drawer-scroll">
+      <div class="drawer-media" id="drawer-media"></div>
+
+      <div class="drawer-meta-row">
+        <span class="course-pill" id="drawer-course"></span>
+        <span class="card-turma" id="drawer-turma"></span>
+      </div>
+
+      <h2 class="drawer-title" id="drawer-title"></h2>
+      <p class="drawer-subtitle" id="drawer-subtitle"></p>
+
+      <div class="drawer-section">
+        <span class="drawer-section-label">Sobre o Projeto</span>
+        <p class="drawer-desc" id="drawer-desc"></p>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-section-label">Links &amp; Apresentações</span>
+        <div class="drawer-links" id="drawer-links"></div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-section-label" id="drawer-members-label">Integrantes da Equipe</span>
+        <ul class="member-list" id="drawer-members"></ul>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-section-label">Horários de Apresentação</span>
+        <div class="schedule-cards" id="drawer-schedule"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Data Source -->
+  <script src="js/data.js?v=5.5"></script>
+
+  <!-- Editorial Interactive Controller -->
+  <script>
+    (function () {
+      'use strict';
+
+      var SITE = window.SITE;
+      if (!SITE || !SITE.cursos) {
+        return;
+      }
+
+      /* ------------------------------------------------------------------
+         Helpers
+         ------------------------------------------------------------------ */
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function getMembers(proj) {
+        if (Array.isArray(proj.integrantes)) {
+          return proj.integrantes.map(function (s) { return String(s).trim(); }).filter(Boolean);
+        }
+        if (typeof proj.integrantes === 'string' && proj.integrantes.trim()) {
+          return proj.integrantes.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        }
+        return [];
+      }
+
+      function getMemberCount(proj) {
+        var list = getMembers(proj);
+        if (list.length > 0) return list.length;
+        return Number(proj.alunos) || 0;
+      }
+
+      function safeUrl(url) {
+        var u = String(url || '').trim();
+        if (!u) return '';
+        if (/^https?:\/\//i.test(u)) return u;
+        return '';
+      }
+
+      function createMediaMarkup(src, alt, fallbackLetter) {
+        var letter = escapeHtml((fallbackLetter || 'S').charAt(0).toUpperCase());
+        if (!src) {
+          return '<div class="media-fallback" aria-hidden="true">' + letter + '</div>';
+        }
+        return (
+          '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" ' +
+          'onerror="this.parentNode.innerHTML=\'<div class=\\\'media-fallback\\\' aria-hidden=\\\'true\\\'>' + letter + '</div>\'">'
+        );
+      }
+
+      /* ------------------------------------------------------------------
+         Normalize & Flatten Catalog from window.SITE
+         ------------------------------------------------------------------ */
+      var COURSE_KEYS = ['ds', 'eletroeletronica', 'mecatronica'].filter(function (k) {
+        return Boolean(SITE.cursos[k]);
+      });
+
+      var coursesList = [];
+      var allProjects = [];
+      var globalIndex = 0;
+
+      COURSE_KEYS.forEach(function (key, idx) {
+        var c = SITE.cursos[key];
+        var projetos = Array.isArray(c.projetos) ? c.projetos : [];
+        var courseName = (c.nome && c.nome.pt) ? c.nome.pt : key;
+        var courseDesc = (c.descricao && c.descricao.pt) ? c.descricao.pt : '';
+        var courseTurma = (c.turma && c.turma.pt) ? c.turma.pt : '';
+        var studentSum = 0;
+
+        projetos.forEach(function (p) {
+          globalIndex += 1;
+          var members = getMembers(p);
+          var count = getMemberCount(p);
+          studentSum += count;
+
+          var apresentacao = Array.isArray(p.apresentacao) ? p.apresentacao : [];
+          var days = apresentacao.map(function (a) { return a && a.data ? String(a.data).trim() : ''; }).filter(Boolean);
+
+          allProjects.push({
+            seq: globalIndex,
+            seqLabel: pad2(globalIndex),
+            id: p.id || ('proj-' + globalIndex),
+            courseKey: key,
+            courseName: courseName,
+            nome: p.nome || 'Projeto sem título',
+            turma: p.turma || courseTurma || 'Geral',
+            subtitulo: p.subtitulo || '',
+            descricao: p.descricao || '',
+            imagem: p.imagem || '',
+            integrantes: members,
+            memberCount: count,
+            apresentacao: apresentacao,
+            days: days,
+            landing: safeUrl(p.landing),
+            funcionamento: safeUrl(p.funcionamento),
+            comercial: safeUrl(p.comercial),
+            searchBlob: normalizeText([
+              p.nome,
+              p.subtitulo,
+              p.descricao,
+              p.turma,
+              courseName,
+              members.join(' ')
+            ].join(' '))
+          });
+        });
+
+        coursesList.push({
+          indexLabel: pad2(idx + 1),
+          key: key,
+          nome: courseName,
+          turma: courseTurma,
+          descricao: courseDesc,
+          imagem: c.imagem || '',
+          projectCount: projetos.length,
+          studentCount: studentSum
+        });
+      });
+
+      var totalProjects = allProjects.length;
+      var totalStudents = coursesList.reduce(function (acc, c) { return acc + c.studentCount; }, 0);
+      var allTurmas = Array.from(new Set(allProjects.map(function (p) { return p.turma; }))).sort();
+
+      /* Curated Spotlight Pool: pick strong projects across all 3 courses */
+      var spotlightPool = [];
+      COURSE_KEYS.forEach(function (key) {
+        var courseProjs = allProjects.filter(function (p) { return p.courseKey === key; });
+        if (courseProjs[0]) spotlightPool.push(courseProjs[0]);
+        if (courseProjs[Math.floor(courseProjs.length / 2)]) spotlightPool.push(courseProjs[Math.floor(courseProjs.length / 2)]);
+      });
+      if (spotlightPool.length === 0 && allProjects.length > 0) {
+        spotlightPool = allProjects.slice(0, 3);
+      }
+
+      /* ------------------------------------------------------------------
+         State
+         ------------------------------------------------------------------ */
+      var state = {
+        course: 'all',
+        turma: 'all',
+        day: 'all',
+        query: '',
+        view: 'grid',
+        spotlightIdx: 0,
+        activeProjectId: null,
+        filtered: allProjects.slice()
+      };
+
+      /* ------------------------------------------------------------------
+         Populate Static / Event Metadata
+         ------------------------------------------------------------------ */
+      var evento = SITE.evento || {};
+      var ano = SITE.ano || 2026;
+
+      document.title = 'SENAI Workshop ' + ano + ' — Edição Editorial';
+      document.getElementById('strip-ano').textContent = ano;
+      document.getElementById('brand-ano').textContent = ano;
+      document.getElementById('footer-ano').textContent = ano;
+      document.getElementById('strip-datas').textContent = evento.data || SITE.data || '';
+      document.getElementById('strip-total').textContent = totalProjects + ' Projetos';
+      document.getElementById('hero-school').textContent = evento.local || 'SENAI São Carlos';
+
+      document.getElementById('stat-projects').textContent = totalProjects;
+      document.getElementById('stat-courses').textContent = 'Em ' + coursesList.length + ' cursos técnicos';
+      document.getElementById('stat-students').textContent = totalStudents > 0 ? totalStudents + '+' : '—';
+      document.getElementById('stat-turmas').textContent = allTurmas.length + ' turmas participantes';
+      document.getElementById('stat-dates').textContent = evento.data || SITE.data || '';
+      document.getElementById('stat-hours').textContent = evento.horario || '';
+
+      document.getElementById('venue-local').textContent = evento.local || 'SENAI São Carlos';
+      document.getElementById('venue-endereco').textContent = evento.endereco || '';
+      document.getElementById('venue-datas').textContent = evento.data || SITE.data || '';
+      document.getElementById('venue-dias').textContent = (evento.diasSemana && evento.diasSemana.pt) ? evento.diasSemana.pt : '';
+      document.getElementById('venue-horario').textContent = evento.horario || '';
+      var mapsLink = document.getElementById('venue-maps-link');
+      if (safeUrl(evento.mapsUrl)) {
+        mapsLink.href = evento.mapsUrl;
+      } else {
+        mapsLink.hidden = true;
+      }
+
+      document.getElementById('footer-local').textContent = (evento.local || '') + (evento.endereco ? ' · ' + evento.endereco : '');
+      document.getElementById('footer-event-info').textContent =
+        (evento.data || '') + (evento.horario ? ' — ' + evento.horario : '');
+      document.getElementById('footer-colophon-stats').textContent =
+        coursesList.length + ' Cursos · ' + totalProjects + ' Projetos · Edição ' + ano;
+
+      var devsEl = document.getElementById('footer-devs');
+      var devs = (SITE.equipe && Array.isArray(SITE.equipe.devs)) ? SITE.equipe.devs : [];
+      devsEl.innerHTML = devs.map(function (dev) {
+        var url = safeUrl(dev.github) || safeUrl(dev.instagram);
+        if (url) {
+          return '<li><a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(dev.nome) + ' ↗</a></li>';
+        }
+        return '<li>' + escapeHtml(dev.nome) + '</li>';
+      }).join('');
+
+      /* ------------------------------------------------------------------
+         Render Cover Spotlight
+         ------------------------------------------------------------------ */
+      function renderSpotlight() {
+        var proj = spotlightPool[state.spotlightIdx];
+        if (!proj) return;
+
+        var mediaEl = document.getElementById('spotlight-media');
+        mediaEl.innerHTML =
+          createMediaMarkup(proj.imagem, proj.nome, proj.nome) +
+          '<span class="spotlight-index-badge">Nº ' + proj.seqLabel + ' / ' + pad2(totalProjects) + '</span>';
+
+        document.getElementById('spotlight-course').innerHTML =
+          '<span class="course-pill-dot dot-' + escapeHtml(proj.courseKey) + '" aria-hidden="true"></span>' +
+          escapeHtml(proj.courseName);
+        document.getElementById('spotlight-turma').textContent = proj.turma;
+        document.getElementById('spotlight-title').textContent = proj.nome;
+        document.getElementById('spotlight-subtitle').textContent = proj.subtitulo || '';
+        document.getElementById('spotlight-desc').textContent = proj.descricao || '';
+        document.getElementById('spotlight-team').textContent =
+          proj.memberCount > 0 ? (proj.memberCount + ' integrantes') : 'Equipe expositora';
+
+        document.getElementById('spotlight-open-btn').onclick = function () {
+          openDrawer(proj.id);
+        };
+      }
+
+      document.getElementById('spotlight-next-btn').addEventListener('click', function () {
+        state.spotlightIdx = (state.spotlightIdx + 1) % spotlightPool.length;
+        renderSpotlight();
+      });
+
+      /* ------------------------------------------------------------------
+         Render Course Index (01 - 03)
+         ------------------------------------------------------------------ */
+      function renderCourseIndex() {
+        var grid = document.getElementById('course-index-grid');
+        grid.innerHTML = coursesList.map(function (c) {
+          return (
+            '<button type="button" class="course-card" data-course-jump="' + escapeHtml(c.key) + '">' +
+              '<div class="course-card-top">' +
+                '<span class="course-num">' + escapeHtml(c.indexLabel) + '</span>' +
+                '<span class="course-count-badge">' + c.projectCount + ' projetos</span>' +
+              '</div>' +
+              '<div class="course-thumb">' + createMediaMarkup(c.imagem, c.nome, c.nome) + '</div>' +
+              '<div class="card-course-row">' +
+                '<span class="course-pill"><span class="course-pill-dot dot-' + escapeHtml(c.key) + '" aria-hidden="true"></span>' + escapeHtml(c.turma || 'Curso Técnico') + '</span>' +
+              '</div>' +
+              '<h3 class="course-name">' + escapeHtml(c.nome) + '</h3>' +
+              '<p class="course-desc">' + escapeHtml(c.descricao) + '</p>' +
+              '<div class="course-footer">' +
+                '<span>' + c.studentCount + ' estudantes</span>' +
+                '<span class="course-cta">Filtrar área →</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-course-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.course = btn.getAttribute('data-course-jump');
+            state.turma = 'all';
+            syncTurmaOptions();
+            renderFilterTabs();
+            applyFilters();
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Render Dynamic Event Timeline from Project Schedules
+         ------------------------------------------------------------------ */
+      var WEEKDAY_MAP = {
+        '01/12/2026': 'Terça-feira',
+        '02/12/2026': 'Quarta-feira',
+        '03/12/2026': 'Quinta-feira'
+      };
+
+      function buildDayStats() {
+        var map = {};
+        allProjects.forEach(function (p) {
+          p.apresentacao.forEach(function (slot) {
+            if (!slot || !slot.data) return;
+            var d = String(slot.data).trim();
+            if (!map[d]) {
+              map[d] = {
+                date: d,
+                hours: new Set(),
+                turmas: new Set(),
+                courses: new Set(),
+                projectIds: new Set()
+              };
+            }
+            if (slot.horario) map[d].hours.add(String(slot.horario).trim());
+            map[d].turmas.add(p.turma);
+            map[d].courses.add(p.courseName);
+            map[d].projectIds.add(p.id);
+          });
+        });
+
+        return Object.keys(map).sort().map(function (d) {
+          return {
+            date: d,
+            dayNum: d.split('/')[0] || d,
+            monthLabel: 'DEZ · ' + ano,
+            weekday: WEEKDAY_MAP[d] || 'Dia de Mostra',
+            hours: Array.from(map[d].hours),
+            turmas: Array.from(map[d].turmas).sort(),
+            courses: Array.from(map[d].courses),
+            count: map[d].projectIds.size
+          };
+        });
+      }
+
+      var dayStats = buildDayStats();
+
+      function renderTimeline() {
+        var container = document.getElementById('timeline-list');
+        var daySelect = document.getElementById('day-select');
+
+        dayStats.forEach(function (item) {
+          var opt = document.createElement('option');
+          opt.value = item.date;
+          opt.textContent = item.date + ' (' + item.count + ' projetos)';
+          daySelect.appendChild(opt);
+        });
+
+        container.innerHTML = dayStats.map(function (item) {
+          var turmasHtml = item.turmas.map(function (t) {
+            return '<span class="turma-chip">' + escapeHtml(t) + '</span>';
+          }).join('');
+
+          return (
+            '<article class="timeline-row">' +
+              '<div class="timeline-date-col">' +
+                '<span class="timeline-day-month">' + escapeHtml(item.monthLabel) + '</span>' +
+                '<span class="timeline-day-num">' + escapeHtml(item.dayNum) + '</span>' +
+                '<span class="timeline-weekday">' + escapeHtml(item.weekday) + '</span>' +
+              '</div>' +
+              '<div class="timeline-content">' +
+                '<h3 class="timeline-heading">' + item.count + ' Projetos em Exposição — ' + escapeHtml(item.courses.join(' · ')) + '</h3>' +
+                '<div class="timeline-hours">Horários: ' + escapeHtml(item.hours.join(' | ')) + '</div>' +
+                '<div class="timeline-tags">' + turmasHtml + '</div>' +
+              '</div>' +
+              '<button type="button" class="timeline-filter-btn" data-day-filter="' + escapeHtml(item.date) + '">Ver dia →</button>' +
+            '</article>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-day-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.day = btn.getAttribute('data-day-filter');
+            document.getElementById('day-select').value = state.day;
+            applyFilters();
+            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Filters & Catalog Rendering
+         ------------------------------------------------------------------ */
+      function syncTurmaOptions() {
+        var select = document.getElementById('turma-select');
+        var pool = state.course === 'all'
+          ? allProjects
+          : allProjects.filter(function (p) { return p.courseKey === state.course; });
+        var turmas = Array.from(new Set(pool.map(function (p) { return p.turma; }))).sort();
+
+        select.innerHTML = '<option value="all">Todas as turmas</option>' + turmas.map(function (t) {
+          return '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>';
+        }).join('');
+
+        if (turmas.indexOf(state.turma) === -1) {
+          state.turma = 'all';
+        }
+        select.value = state.turma;
+      }
+
+      function renderFilterTabs() {
+        var tabsEl = document.getElementById('course-filter-tabs');
+        var tabs = [{ key: 'all', label: 'Todos os cursos', count: totalProjects }].concat(
+          coursesList.map(function (c) {
+            return { key: c.key, label: c.nome, count: c.projectCount };
+          })
+        );
+
+        tabsEl.innerHTML = tabs.map(function (tab) {
+          var active = state.course === tab.key;
+          var dot = tab.key !== 'all'
+            ? '<span class="course-pill-dot dot-' + escapeHtml(tab.key) + '" aria-hidden="true"></span>'
+            : '';
+          return (
+            '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" ' +
+            'class="filter-tab' + (active ? ' is-active' : '') + '" data-course-tab="' + escapeHtml(tab.key) + '">' +
+              dot +
+              '<span>' + escapeHtml(tab.label) + '</span>' +
+              '<span class="tab-count">' + tab.count + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        tabsEl.querySelectorAll('[data-course-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.course = btn.getAttribute('data-course-tab');
+            syncTurmaOptions();
+            renderFilterTabs();
+            applyFilters();
+          });
+        });
+      }
+
+      function applyFilters() {
+        var q = normalizeText(state.query.trim());
+        state.filtered = allProjects.filter(function (p) {
+          if (state.course !== 'all' && p.courseKey !== state.course) return false;
+          if (state.turma !== 'all' && p.turma !== state.turma) return false;
+          if (state.day !== 'all' && p.days.indexOf(state.day) === -1) return false;
+          if (q && p.searchBlob.indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var hasActiveFilter = state.course !== 'all' || state.turma !== 'all' || state.day !== 'all' || Boolean(q);
+        document.getElementById('results-count').textContent =
+          state.filtered.length + ' de ' + totalProjects + ' projetos';
+        document.getElementById('reset-filters-btn').hidden = !hasActiveFilter;
+        document.getElementById('search-clear-btn').hidden = !state.query;
+
+        renderProjects();
+      }
+
+      function renderProjects() {
+        var container = document.getElementById('projects-container');
+
+        if (state.filtered.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+              '<h3>Nenhum projeto encontrado</h3>' +
+              '<p>Tente ajustar os termos de busca ou remover os filtros aplicados.</p>' +
+              '<button type="button" class="btn-primary" id="empty-reset-btn">Restaurar todos os projetos</button>' +
+            '</div>';
+          var emptyBtn = document.getElementById('empty-reset-btn');
+          if (emptyBtn) emptyBtn.addEventListener('click', resetAllFilters);
+          return;
+        }
+
+        if (state.view === 'list') {
+          container.innerHTML =
+            '<div class="projects-list">' +
+              state.filtered.map(function (p) {
+                return (
+                  '<article class="project-row" tabindex="0" role="button" data-open-project="' + escapeHtml(p.id) + '" aria-label="Abrir dossiê de ' + escapeHtml(p.nome) + '">' +
+                    '<span class="card-index">' + p.seqLabel + '</span>' +
+                    '<span class="row-title">' + escapeHtml(p.nome) + '</span>' +
+                    '<span class="course-pill"><span class="course-pill-dot dot-' + escapeHtml(p.courseKey) + '" aria-hidden="true"></span>' + escapeHtml(p.courseName) + '</span>' +
+                    '<span class="card-turma row-turma">' + escapeHtml(p.turma) + '</span>' +
+                    '<span class="row-sub">' + escapeHtml(p.subtitulo || p.descricao) + '</span>' +
+                    '<span class="card-open-hint">Dossiê →</span>' +
+                  '</article>'
+                );
+              }).join('') +
+            '</div>';
+        } else {
+          container.innerHTML =
+            '<div class="projects-grid">' +
+              state.filtered.map(function (p) {
+                return (
+                  '<article class="project-card" tabindex="0" role="button" data-open-project="' + escapeHtml(p.id) + '" aria-label="Abrir dossiê de ' + escapeHtml(p.nome) + '">' +
+                    '<div class="card-header">' +
+                      '<span class="card-index">' + p.seqLabel + '</span>' +
+                      '<span class="card-turma">' + escapeHtml(p.turma) + '</span>' +
+                    '</div>' +
+                    '<div class="card-media">' + createMediaMarkup(p.imagem, p.nome, p.nome) + '</div>' +
+                    '<div class="card-body">' +
+                      '<div class="card-course-row">' +
+                        '<span class="course-pill"><span class="course-pill-dot dot-' + escapeHtml(p.courseKey) + '" aria-hidden="true"></span>' + escapeHtml(p.courseName) + '</span>' +
+                      '</div>' +
+                      '<h3 class="card-title">' + escapeHtml(p.nome) + '</h3>' +
+                      (p.subtitulo ? '<p class="card-subtitle">' + escapeHtml(p.subtitulo) + '</p>' : '') +
+                      '<p class="card-desc">' + escapeHtml(p.descricao) + '</p>' +
+                      '<div class="card-footer">' +
+                        '<span class="card-team-meta">' + (p.memberCount > 0 ? p.memberCount + ' integrantes' : 'Equipe técnica') + '</span>' +
+                        '<span class="card-open-hint">Abrir Dossiê →</span>' +
+                      '</div>' +
+                    '</div>' +
+                  '</article>'
+                );
+              }).join('') +
+            '</div>';
+        }
+
+        container.querySelectorAll('[data-open-project]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openDrawer(el.getAttribute('data-open-project'));
+          });
+          el.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              openDrawer(el.getAttribute('data-open-project'));
+            }
+          });
+        });
+      }
+
+      function resetAllFilters() {
+        state.course = 'all';
+        state.turma = 'all';
+        state.day = 'all';
+        state.query = '';
+        document.getElementById('search-input').value = '';
+        document.getElementById('day-select').value = 'all';
+        syncTurmaOptions();
+        renderFilterTabs();
+        applyFilters();
+      }
+
+      /* ------------------------------------------------------------------
+         Editorial Dossier Drawer
+         ------------------------------------------------------------------ */
+      var drawerBackdrop = document.getElementById('drawer-backdrop');
+      var drawerPanel = document.getElementById('drawer-panel');
+      var drawerScroll = document.getElementById('drawer-scroll');
+      var lastFocusedEl = null;
+
+      function buildActionLink(url, title, subtitle, isPrimary) {
+        if (url) {
+          return (
+            '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" ' +
+            'class="action-link' + (isPrimary ? ' action-link-primary' : '') + '">' +
+              '<span class="action-link-sub">' + escapeHtml(subtitle) + ' ↗</span>' +
+              '<span class="action-link-title">' + escapeHtml(title) + '</span>' +
+            '</a>'
+          );
+        }
+        return (
+          '<span class="action-link action-link-disabled" aria-disabled="true">' +
+            '<span class="action-link-sub">Em breve</span>' +
+            '<span class="action-link-title">' + escapeHtml(title) + '</span>' +
+          '</span>'
+        );
+      }
+
+      function openDrawer(projectId) {
+        var proj = allProjects.find(function (p) { return p.id === projectId; });
+        if (!proj) return;
+
+        if (!drawerPanel.classList.contains('is-open')) {
+          lastFocusedEl = document.activeElement;
+        }
+
+        state.activeProjectId = proj.id;
+
+        document.getElementById('drawer-index').textContent = 'PROJETO ' + proj.seqLabel + ' / ' + pad2(totalProjects);
+        document.getElementById('drawer-media').innerHTML = createMediaMarkup(proj.imagem, proj.nome, proj.nome);
+        document.getElementById('drawer-course').innerHTML =
+          '<span class="course-pill-dot dot-' + escapeHtml(proj.courseKey) + '" aria-hidden="true"></span>' +
+          escapeHtml(proj.courseName);
+        document.getElementById('drawer-turma').textContent = proj.turma;
+        document.getElementById('drawer-title').textContent = proj.nome;
+
+        var subEl = document.getElementById('drawer-subtitle');
+        subEl.textContent = proj.subtitulo || '';
+        subEl.hidden = !proj.subtitulo;
+
+        document.getElementById('drawer-desc').textContent = proj.descricao || 'Descrição em atualização.';
+
+        document.getElementById('drawer-links').innerHTML =
+          buildActionLink(proj.landing, 'Visitar Site', 'Landing Page', true) +
+          buildActionLink(proj.funcionamento, 'Funcionamento', 'Pitch Técnico', false) +
+          buildActionLink(proj.comercial, 'Comercial', 'Pitch Comercial', false);
+
+        var membersEl = document.getElementById('drawer-members');
+        var membersLabel = document.getElementById('drawer-members-label');
+        if (proj.integrantes.length > 0) {
+          membersLabel.textContent = 'Integrantes da Equipe (' + proj.integrantes.length + ')';
+          membersEl.innerHTML = proj.integrantes.map(function (name, i) {
+            return '<li class="member-item"><span class="member-idx">' + pad2(i + 1) + '</span><span>' + escapeHtml(name) + '</span></li>';
+          }).join('');
+        } else {
+          membersLabel.textContent = 'Integrantes da Equipe';
+          membersEl.innerHTML = '<li class="member-item">Equipe de ' + (proj.memberCount || 'estudantes') + ' participantes</li>';
+        }
+
+        var schedEl = document.getElementById('drawer-schedule');
+        if (proj.apresentacao.length > 0) {
+          schedEl.innerHTML = proj.apresentacao.map(function (slot) {
+            return (
+              '<div class="schedule-item">' +
+                '<span class="schedule-date">' + escapeHtml(slot.data || '') + '</span>' +
+                '<span class="schedule-time">' + escapeHtml(slot.horario || '') + '</span>' +
+              '</div>'
+            );
+          }).join('');
+        } else {
+          schedEl.innerHTML = '<div class="schedule-item"><span class="schedule-time">' + escapeHtml(evento.horario || 'Consultar programação geral') + '</span></div>';
+        }
+
+        drawerScroll.scrollTop = 0;
+        drawerBackdrop.classList.add('is-open');
+        drawerPanel.classList.add('is-open');
+        drawerBackdrop.setAttribute('aria-hidden', 'false');
+        drawerPanel.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('drawer-open');
+        document.getElementById('drawer-close-btn').focus();
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('is-open');
+        drawerPanel.classList.remove('is-open');
+        drawerBackdrop.setAttribute('aria-hidden', 'true');
+        drawerPanel.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('drawer-open');
+        state.activeProjectId = null;
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      function stepDrawer(delta) {
+        if (!state.activeProjectId) return;
+        var list = state.filtered.length > 0 ? state.filtered : allProjects;
+        var idx = list.findIndex(function (p) { return p.id === state.activeProjectId; });
+        if (idx === -1) {
+          list = allProjects;
+          idx = list.findIndex(function (p) { return p.id === state.activeProjectId; });
+        }
+        if (idx === -1) return;
+        var nextIdx = (idx + delta + list.length) % list.length;
+        openDrawer(list[nextIdx].id);
+      }
+
+      document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      document.getElementById('drawer-prev-btn').addEventListener('click', function () { stepDrawer(-1); });
+      document.getElementById('drawer-next-btn').addEventListener('click', function () { stepDrawer(1); });
+
+      /* ------------------------------------------------------------------
+         Theme Toggle
+         ------------------------------------------------------------------ */
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeLabel = document.getElementById('theme-toggle-label');
+      var iconMoon = document.getElementById('theme-icon-moon');
+      var iconSun = document.getElementById('theme-icon-sun');
+
+      function syncThemeUI() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeLabel.textContent = isDark ? 'Claro' : 'Escuro';
+        iconMoon.hidden = isDark;
+        iconSun.hidden = !isDark;
+      }
+
+      themeBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.setItem('senai-editorial-theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('senai-editorial-theme', 'dark'); } catch (e) {}
+        }
+        syncThemeUI();
+      });
+      syncThemeUI();
+
+      /* ------------------------------------------------------------------
+         Event Listeners & Keyboard Shortcuts
+         ------------------------------------------------------------------ */
+      var searchInput = document.getElementById('search-input');
+
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value;
+        applyFilters();
+      });
+
+      document.getElementById('search-clear-btn').addEventListener('click', function () {
+        state.query = '';
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+
+      document.getElementById('quick-search-btn').addEventListener('click', function () {
+        document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () { searchInput.focus(); }, 320);
+      });
+
+      document.getElementById('turma-select').addEventListener('change', function (e) {
+        state.turma = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('day-select').addEventListener('change', function (e) {
+        state.day = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+
+      var viewGridBtn = document.getElementById('view-grid-btn');
+      var viewListBtn = document.getElementById('view-list-btn');
+
+      viewGridBtn.addEventListener('click', function () {
+        state.view = 'grid';
+        viewGridBtn.classList.add('is-active');
+        viewListBtn.classList.remove('is-active');
+        viewGridBtn.setAttribute('aria-pressed', 'true');
+        viewListBtn.setAttribute('aria-pressed', 'false');
+        renderProjects();
+      });
+
+      viewListBtn.addEventListener('click', function () {
+        state.view = 'list';
+        viewListBtn.classList.add('is-active');
+        viewGridBtn.classList.remove('is-active');
+        viewListBtn.setAttribute('aria-pressed', 'true');
+        viewGridBtn.setAttribute('aria-pressed', 'false');
+        renderProjects();
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (drawerPanel.classList.contains('is-open')) {
+          if (ev.key === 'Escape') {
+            closeDrawer();
+          } else if (ev.key === 'ArrowLeft') {
+            stepDrawer(-1);
+          } else if (ev.key === 'ArrowRight') {
+            stepDrawer(1);
+          }
+          return;
+        }
+
+        if (ev.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          ev.preventDefault();
+          document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(function () { searchInput.focus(); }, 250);
+        }
+      });
+
+      var layoutSwitcherSelect = document.getElementById('layout-switcher-select');
+      if (layoutSwitcherSelect) {
+        layoutSwitcherSelect.addEventListener('change', function () {
+          if (this.value && this.value !== 'layout-editorial.html') {
+            window.location.href = this.value;
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         Initial Render + Optional Deep Link (?projeto=id)
+         ------------------------------------------------------------------ */
+      renderSpotlight();
+      renderCourseIndex();
+      renderTimeline();
+      syncTurmaOptions();
+      renderFilterTabs();
+      applyFilters();
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var deepId = params.get('projeto');
+        if (deepId) {
+          openDrawer(deepId);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

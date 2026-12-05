@@ -105,7 +105,13 @@
       newsErrorSend: "Não foi possível enviar agora. Tente novamente mais tarde.",
       newsAlreadySubscribed: "Você já está cadastrado para receber o lembrete!",
       newsChangeEmail: "Cadastrar outro e-mail",
-      newsHeroBtn: "🔔 Receber Lembrete"
+      newsHeroBtn: "🔔 Receber Lembrete",
+      layoutLabel: "Layout",
+      layoutTitle: "Alternar interface visual",
+      layoutDefault: "Padrão",
+      layoutBento: "Bento Grid",
+      layoutCyber: "Cyber-HUD",
+      layoutEditorial: "Editorial Suíço"
     },
     en: {
       theme: "Theme", back: "← Back", eyebrow: "São Carlos · Technology in Action",
@@ -208,7 +214,13 @@
       newsErrorSend: "Could not send right now. Please try again later.",
       newsAlreadySubscribed: "You are already subscribed to receive event reminders!",
       newsChangeEmail: "Register another email",
-      newsHeroBtn: "🔔 Get Reminder"
+      newsHeroBtn: "🔔 Get Reminder",
+      layoutLabel: "Layout",
+      layoutTitle: "Switch visual interface",
+      layoutDefault: "Default",
+      layoutBento: "Bento Grid",
+      layoutCyber: "Cyber-HUD",
+      layoutEditorial: "Swiss Editorial"
     }
   };
 
@@ -542,11 +554,31 @@
     var home = isCourse ? "../index.html" : "index.html";
     var courseKey = isCourse && document.body ? String(document.body.getAttribute("data-page") || "").trim() : "";
     var muralHref = (isCourse && courseKey) ? ("mural-" + courseKey + ".html") : "mural.html";
+    var layoutSwitcherHTML = !isCourse
+      ? '<label class="btn-ghost layout-switcher" title="' + esc(T("layoutTitle")) + '">' +
+        '<span class="layout-switcher-icon" aria-hidden="true">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="3" y="3" width="7" height="7" rx="1"></rect>' +
+        '<rect x="14" y="3" width="7" height="7" rx="1"></rect>' +
+        '<rect x="14" y="14" width="7" height="7" rx="1"></rect>' +
+        '<rect x="3" y="14" width="7" height="7" rx="1"></rect>' +
+        '</svg>' +
+        '</span>' +
+        '<span class="layout-switcher-label">' + esc(T("layoutLabel")) + '</span>' +
+        '<select id="layoutSelect" class="layout-select" aria-label="' + esc(T("layoutTitle")) + '">' +
+        '<option value="index.html" selected>' + esc(T("layoutDefault")) + '</option>' +
+        '<option value="layout-bento.html">' + esc(T("layoutBento")) + '</option>' +
+        '<option value="layout-cyber.html">' + esc(T("layoutCyber")) + '</option>' +
+        '<option value="layout-editorial.html">' + esc(T("layoutEditorial")) + '</option>' +
+        '</select>' +
+        '</label>'
+      : '';
     return '<header class="header"><div class="container">' +
       (isCourse
         ? '<a class="btn-ghost back" href="' + home + '">' + T("back") + '</a>'
         : '<a class="logo" href="' + home + '">SEN<span>AI</span></a>') +
       '<div class="header-actions">' +
+      layoutSwitcherHTML +
       '<a class="btn-ghost header-mural-btn" href="' + esc(muralHref) + '" title="' + esc(T("muralTitle")) + '"><span class="mural-live-dot" aria-hidden="true"></span><span>' + esc(T("mural")) + '</span></a>' +
       '<button class="btn-ghost" id="themeBtn">' + T("theme") + ' ' + (theme === "dark" ? "☀" : "☾") + '</button>' +
       '<button class="btn-ghost btn-lang" id="langBtn" title="' + (lang === "pt" ? "Alterar idioma: Português / English" : "Switch language: Portuguese / English") + '" aria-label="' + (lang === "pt" ? "Idioma: Português selecionado" : "Language: English selected") + '">' +
@@ -2728,6 +2760,15 @@
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     var page = document.body.getAttribute("data-page");
     if (page === "home") renderHome(root); else renderCourse(root, page);
+    var layoutSelect = document.getElementById("layoutSelect");
+    if (layoutSelect) {
+      layoutSelect.onchange = function () {
+        var target = layoutSelect.value;
+        if (target && target !== "index.html") {
+          window.location.href = target;
+        }
+      };
+    }
     var themeBtn = document.getElementById("themeBtn");
     if (themeBtn) {
       themeBtn.onclick = function () { theme = theme === "dark" ? "light" : "dark"; store("theme", theme); applyTheme(); render(); };

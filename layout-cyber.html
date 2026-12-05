@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI Workshop 2026 — Centro de Comando Indústria 4.0</title>
+  <meta name="description"
+    content="Workshop SENAI 2026 — Projetos de Desenvolvimento de Sistemas, Eletroeletrônica e Mecatrônica do SENAI São Carlos.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/layout-cyber.css">
+</head>
+
+<body>
+  <div class="hud-backdrop" aria-hidden="true"></div>
+
+  <!-- TOP COMMAND BAR -->
+  <header class="hud-header">
+    <div class="container hud-header-inner">
+      <a href="#topo" class="brand-lockup" aria-label="Início SENAI Workshop 2026">
+        <span class="brand-mark">SENAI</span>
+        <span class="brand-meta">
+          <span class="brand-title">WORKSHOP <span id="brand-year">2026</span></span>
+          <span class="brand-sub">INDÚSTRIA 4.0 // SÃO CARLOS-SP</span>
+        </span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Navegação principal">
+        <a href="#telemetria">Telemetria</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#evento">Evento</a>
+      </nav>
+
+      <div class="hud-header-right">
+        <label class="hud-layout-switcher" title="Alternar interface visual">
+          <span class="hud-layout-prefix" aria-hidden="true">UI://</span>
+          <select id="layout-switcher-select" class="hud-layout-select" aria-label="Alternar interface visual">
+            <option value="index.html">Padrão</option>
+            <option value="layout-bento.html">Bento Grid</option>
+            <option value="layout-cyber.html" selected>Cyber-HUD</option>
+            <option value="layout-editorial.html">Editorial Suíço</option>
+          </select>
+        </label>
+
+        <div class="hud-status-pill" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="hud-clock">SYS.ONLINE</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO / CENTRO DE COMANDO -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hud-frame hero-panel">
+          <div class="hero-top-bar">
+            <span class="hero-sys-tag">
+              <span class="dot-red" aria-hidden="true"></span>
+              SYS.ID // SENAI-SC-WORKSHOP-<span id="hero-sys-year">2026</span>
+            </span>
+            <span>MOSTRA TECNOLÓGICA INTEGRADA • ACESSO ABERTO</span>
+          </div>
+
+          <div class="hero-grid">
+            <div>
+              <div class="hero-kicker">CENTRO DE COMANDO // INDÚSTRIA 4.0</div>
+              <h1 class="hero-title">
+                SENAI <span class="accent-red">WORKSHOP</span> <span class="accent-cyan" id="hero-year">2026</span>
+              </h1>
+              <p class="hero-lead">
+                Explore soluções reais em automação industrial, sistemas inteligentes, IoT, visão computacional e
+                mecatrônica desenvolvidas pelas turmas técnicas da Escola SENAI Antonio Adolpho Lobbe.
+              </p>
+              <div class="hero-actions">
+                <a href="#projetos" class="btn-hud btn-hud-primary">
+                  <span>Explorar Projetos</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="#evento" class="btn-hud btn-hud-cyan">
+                  <span>Coordenadas do Evento</span>
+                </a>
+              </div>
+            </div>
+
+            <aside class="hero-readout" aria-label="Resumo operacional do evento">
+              <div class="readout-header">
+                <span>BRIEFING // MISSÃO</span>
+                <span>STATUS: ATIVO</span>
+              </div>
+              <div class="readout-row">
+                <span class="readout-label">Datas da Mostra</span>
+                <span class="readout-val amber" id="hero-event-date">Carregando...</span>
+              </div>
+              <div class="readout-row">
+                <span class="readout-label">Janela de Visitação</span>
+                <span class="readout-val" id="hero-event-time">Carregando...</span>
+              </div>
+              <div class="readout-row">
+                <span class="readout-label">Unidade Operacional</span>
+                <span class="readout-val" id="hero-event-place">Carregando...</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEMETRY METRICS BAR -->
+    <section class="telemetry-section" id="telemetria" aria-label="Telemetria do Workshop">
+      <div class="container">
+        <div class="telemetry-grid" id="telemetry-grid">
+          <!-- Populado dinamicamente via js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE COMMAND MODULES -->
+    <section class="section-block" id="cursos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">MOD.01 // TRILHAS TECNOLÓGICAS</div>
+            <h2 class="section-title">Seletor de Cursos</h2>
+          </div>
+          <span class="section-hint">Clique em um curso para filtrar o catálogo abaixo</span>
+        </div>
+
+        <div class="courses-grid" id="courses-grid">
+          <!-- Populado dinamicamente via js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS CATALOG & CONTROL DECK -->
+    <section class="section-block" id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">MOD.02 // DIRETÓRIO DE SISTEMAS</div>
+            <h2 class="section-title">Projetos em Exposição</h2>
+          </div>
+          <span class="section-hint">Selecione um painel para inspecionar equipe, agenda e links</span>
+        </div>
+
+        <div class="hud-frame control-deck" role="region" aria-label="Controles de busca e filtro">
+          <div class="control-row-top">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="search" id="search-input" class="search-input"
+                placeholder="Buscar por projeto, integrante, descrição, turma ou ID..."
+                aria-label="Buscar projetos">
+              <button type="button" id="search-clear" class="search-clear" aria-label="Limpar busca">✕</button>
+            </div>
+
+            <div class="course-tabs" id="course-tabs" role="tablist" aria-label="Filtrar por curso">
+              <!-- Populado dinamicamente -->
+            </div>
+          </div>
+
+          <div class="control-row-bottom">
+            <div class="turma-filters" id="turma-filters" aria-label="Filtrar por turma">
+              <!-- Populado dinamicamente -->
+            </div>
+
+            <div class="results-readout">
+              <span id="results-count">EXIBINDO 0 DE 0 PROJETOS</span>
+              <button type="button" id="reset-filters" class="btn-reset-filters" hidden>Limpar filtros</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populado dinamicamente via js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT SECTION -->
+    <section class="section-block" id="evento">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-tag">MOD.03 // COORDENADAS DA MOSTRA</div>
+            <h2 class="section-title">Informações do Evento</h2>
+          </div>
+          <span class="section-hint">Entrada gratuita para visitantes, famílias e empresas</span>
+        </div>
+
+        <div class="hud-frame event-panel">
+          <div class="event-grid">
+            <div class="event-details">
+              <div class="event-spec-card red">
+                <div class="event-spec-label">Período Oficial</div>
+                <div class="event-spec-value" id="event-date">—</div>
+                <div class="event-spec-sub" id="event-weekdays">—</div>
+              </div>
+
+              <div class="event-spec-card amber">
+                <div class="event-spec-label">Horário de Visitação</div>
+                <div class="event-spec-value" id="event-time">—</div>
+              </div>
+
+              <div class="event-spec-card">
+                <div class="event-spec-label">Localização</div>
+                <div class="event-spec-value" id="event-place">—</div>
+                <div class="event-spec-sub" id="event-address">—</div>
+              </div>
+
+              <div style="margin-top: 6px;">
+                <a id="event-maps-link" href="#" target="_blank" rel="noopener noreferrer"
+                  class="btn-hud btn-hud-primary">
+                  <span>Abrir Rota no Google Maps</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="event-map-frame">
+              <iframe id="event-map-iframe" title="Mapa de localização do SENAI São Carlos" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="hud-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-primary); font-family: var(--font-display);">SENAI São Carlos</strong>
+        — Workshop <span id="footer-year">2026</span> • Interface Cyber-HUD Indústria 4.0
+      </div>
+      <div class="footer-devs" id="footer-devs"></div>
+    </div>
+  </footer>
+
+  <!-- PROJECT INSPECTION MODAL -->
+  <div class="hud-modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    aria-hidden="true">
+    <div class="hud-modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta-line" id="modal-meta"></div>
+          <h2 class="modal-title" id="modal-title">—</h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes">
+          <span>[ESC]</span>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <div class="modal-media" id="modal-media"></div>
+          <div class="modal-links-group" id="modal-links"></div>
+        </div>
+
+        <div>
+          <div class="modal-section">
+            <div class="modal-section-title">Especificação do Projeto</div>
+            <p class="modal-desc" id="modal-desc"></p>
+          </div>
+
+          <div class="modal-section">
+            <div class="modal-section-title" id="modal-team-heading">Integrantes</div>
+            <ul class="integrantes-list" id="modal-team"></ul>
+          </div>
+
+          <div class="modal-section">
+            <div class="modal-section-title">Agenda de Apresentação</div>
+            <div class="schedule-list" id="modal-schedule"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-hud btn-hud-ghost" id="modal-prev">← Anterior</button>
+        <span class="modal-counter" id="modal-counter">01 / 40</span>
+        <button type="button" class="btn-hud btn-hud-ghost" id="modal-next">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=5.5"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SITE = window.SITE;
+      if (!SITE || !SITE.cursos) {
+        console.error('window.SITE não encontrado. Verifique js/data.js.');
+        return;
+      }
+
+      const COURSE_META = {
+        ds: {
+          code: 'MOD-01 // DS',
+          short: 'DS',
+          accentClass: 'ds'
+        },
+        eletroeletronica: {
+          code: 'MOD-02 // ELE',
+          short: 'Eletroeletrônica',
+          accentClass: 'eletroeletronica'
+        },
+        mecatronica: {
+          code: 'MOD-03 // MEC',
+          short: 'Mecatrônica',
+          accentClass: 'mecatronica'
+        }
+      };
+
+      const state = {
+        course: 'all',
+        turma: 'all',
+        query: '',
+        filteredProjects: [],
+        activeModalIndex: -1
+      };
+
+      // Helpers
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+      }
+
+      function getIntegrantes(proj) {
+        if (Array.isArray(proj.integrantes)) {
+          return proj.integrantes.map(s => String(s).trim()).filter(Boolean);
+        }
+        if (typeof proj.integrantes === 'string' && proj.integrantes.trim()) {
+          return proj.integrantes.split(',').map(s => s.trim()).filter(Boolean);
+        }
+        return [];
+      }
+
+      function getAlunosCount(proj) {
+        const list = getIntegrantes(proj);
+        return list.length > 0 ? list.length : (Number(proj.alunos) || 0);
+      }
+
+      function isSafeUrl(url) {
+        if (typeof url !== 'string' || !url.trim()) return false;
+        try {
+          const parsed = new URL(url.trim());
+          return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getMonogram(name) {
+        const clean = String(name || '?').trim();
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (words.length >= 2) {
+          return (words[0][0] + words[1][0]).toUpperCase();
+        }
+        return clean.slice(0, 2).toUpperCase();
+      }
+
+      function pad2(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      // Flatten all courses and projects from window.SITE
+      const courseKeys = Object.keys(SITE.cursos);
+      const allProjects = [];
+      const allTurmasSet = new Set();
+      let totalStudents = 0;
+
+      courseKeys.forEach(courseKey => {
+        const curso = SITE.cursos[courseKey];
+        const meta = COURSE_META[courseKey] || {
+          code: 'MOD // ' + courseKey.toUpperCase(),
+          short: curso.nome && curso.nome.pt ? curso.nome.pt : courseKey,
+          accentClass: 'ds'
+        };
+        const projetos = Array.isArray(curso.projetos) ? curso.projetos : [];
+
+        projetos.forEach(proj => {
+          const integrantes = getIntegrantes(proj);
+          const alunosCount = getAlunosCount(proj);
+          totalStudents += alunosCount;
+          if (proj.turma) allTurmasSet.add(proj.turma);
+
+          allProjects.push({
+            ...proj,
+            courseKey,
+            courseName: (curso.nome && curso.nome.pt) || courseKey,
+            courseShort: meta.short,
+            courseAccent: meta.accentClass,
+            integrantesList: integrantes,
+            alunosCount,
+            searchBlob: normalizeText([
+              proj.id,
+              proj.nome,
+              proj.subtitulo,
+              proj.descricao,
+              proj.turma,
+              (curso.nome && curso.nome.pt) || '',
+              integrantes.join(' ')
+            ].join(' '))
+          });
+        });
+      });
+
+      // DOM References
+      const els = {
+        brandYear: document.getElementById('brand-year'),
+        heroSysYear: document.getElementById('hero-sys-year'),
+        heroYear: document.getElementById('hero-year'),
+        footerYear: document.getElementById('footer-year'),
+        hudClock: document.getElementById('hud-clock'),
+        heroEventDate: document.getElementById('hero-event-date'),
+        heroEventTime: document.getElementById('hero-event-time'),
+        heroEventPlace: document.getElementById('hero-event-place'),
+        telemetryGrid: document.getElementById('telemetry-grid'),
+        coursesGrid: document.getElementById('courses-grid'),
+        courseTabs: document.getElementById('course-tabs'),
+        turmaFilters: document.getElementById('turma-filters'),
+        searchInput: document.getElementById('search-input'),
+        searchClear: document.getElementById('search-clear'),
+        resultsCount: document.getElementById('results-count'),
+        resetFilters: document.getElementById('reset-filters'),
+        projectsGrid: document.getElementById('projects-grid'),
+        eventDate: document.getElementById('event-date'),
+        eventWeekdays: document.getElementById('event-weekdays'),
+        eventTime: document.getElementById('event-time'),
+        eventPlace: document.getElementById('event-place'),
+        eventAddress: document.getElementById('event-address'),
+        eventMapsLink: document.getElementById('event-maps-link'),
+        eventMapIframe: document.getElementById('event-map-iframe'),
+        footerDevs: document.getElementById('footer-devs'),
+        modal: document.getElementById('project-modal'),
+        modalMeta: document.getElementById('modal-meta'),
+        modalTitle: document.getElementById('modal-title'),
+        modalSubtitle: document.getElementById('modal-subtitle'),
+        modalMedia: document.getElementById('modal-media'),
+        modalLinks: document.getElementById('modal-links'),
+        modalDesc: document.getElementById('modal-desc'),
+        modalTeamHeading: document.getElementById('modal-team-heading'),
+        modalTeam: document.getElementById('modal-team'),
+        modalSchedule: document.getElementById('modal-schedule'),
+        modalCounter: document.getElementById('modal-counter'),
+        modalClose: document.getElementById('modal-close'),
+        modalPrev: document.getElementById('modal-prev'),
+        modalNext: document.getElementById('modal-next')
+      };
+
+      // Live HUD Clock
+      function updateClock() {
+        const now = new Date();
+        const hh = pad2(now.getHours());
+        const mm = pad2(now.getMinutes());
+        const ss = pad2(now.getSeconds());
+        els.hudClock.textContent = 'ONLINE • ' + hh + ':' + mm + ':' + ss;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Populate Event & Static Header Info
+      function populateStaticInfo() {
+        const ano = SITE.ano || 2026;
+        els.brandYear.textContent = ano;
+        els.heroSysYear.textContent = ano;
+        els.heroYear.textContent = ano;
+        els.footerYear.textContent = ano;
+
+        const ev = SITE.evento || {};
+        els.heroEventDate.textContent = ev.data || SITE.data || '—';
+        els.heroEventTime.textContent = ev.horario || '—';
+        els.heroEventPlace.textContent = ev.local || '—';
+
+        els.eventDate.textContent = ev.data || SITE.data || '—';
+        els.eventWeekdays.textContent = (ev.diasSemana && ev.diasSemana.pt) || '';
+        els.eventTime.textContent = ev.horario || '—';
+        els.eventPlace.textContent = ev.local || '—';
+        els.eventAddress.textContent = ev.endereco || '—';
+
+        if (isSafeUrl(ev.mapsUrl)) {
+          els.eventMapsLink.href = ev.mapsUrl;
+        } else {
+          els.eventMapsLink.style.display = 'none';
+        }
+
+        if (isSafeUrl(ev.mapsEmbedUrl)) {
+          els.eventMapIframe.src = ev.mapsEmbedUrl;
+        }
+
+        // Footer devs
+        if (SITE.equipe && Array.isArray(SITE.equipe.devs) && SITE.equipe.devs.length > 0) {
+          const links = SITE.equipe.devs.map(dev => {
+            const name = escapeHtml(dev.nome);
+            if (isSafeUrl(dev.github)) {
+              return '<a href="' + escapeHtml(dev.github) + '" target="_blank" rel="noopener noreferrer">' + name + '</a>';
+            }
+            return '<span>' + name + '</span>';
+          });
+          els.footerDevs.innerHTML = '<span>DEV //</span> ' + links.join(' <span>•</span> ');
+        }
+      }
+
+      // Render Telemetry Strip
+      function renderTelemetry() {
+        const linksLive = allProjects.filter(p => isSafeUrl(p.landing)).length;
+        const metrics = [
+          { code: 'TEL_01', status: 'ATIVO', value: pad2(allProjects.length), label: 'Projetos em Exposição', cls: 'accent-red' },
+          { code: 'TEL_02', status: 'EQUIPE', value: String(totalStudents), label: 'Alunos Participantes', cls: '' },
+          { code: 'TEL_03', status: 'TRILHAS', value: pad2(courseKeys.length), label: 'Cursos Técnicos', cls: 'accent-amber' },
+          { code: 'TEL_04', status: 'GRUPOS', value: pad2(allTurmasSet.size), label: 'Turmas Integradas', cls: '' },
+          { code: 'TEL_05', status: 'WEB', value: pad2(linksLive), label: 'Sites Publicados', cls: 'accent-amber' }
+        ];
+
+        els.telemetryGrid.innerHTML = metrics.map(m => (
+          '<div class="telemetry-card ' + m.cls + '">' +
+            '<div class="telemetry-code"><span>' + m.code + '</span><span>' + m.status + '</span></div>' +
+            '<div class="telemetry-value">' + escapeHtml(m.value) + '</div>' +
+            '<div class="telemetry-label">' + escapeHtml(m.label) + '</div>' +
+          '</div>'
+        )).join('');
+      }
+
+      // Render Course Selector Cards
+      function renderCourses() {
+        els.coursesGrid.innerHTML = courseKeys.map(key => {
+          const curso = SITE.cursos[key];
+          const meta = COURSE_META[key] || { code: 'MOD', short: key };
+          const projetos = Array.isArray(curso.projetos) ? curso.projetos : [];
+          const students = projetos.reduce((acc, p) => acc + getAlunosCount(p), 0);
+          const turmas = [...new Set(projetos.map(p => p.turma).filter(Boolean))];
+          const isActive = state.course === key;
+
+          return (
+            '<button type="button" class="course-card ' + (isActive ? 'is-active' : '') + '" ' +
+              'data-course="' + escapeHtml(key) + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+              '<div class="course-media">' +
+                (curso.imagem
+                  ? '<img src="' + escapeHtml(curso.imagem) + '" alt="' + escapeHtml(curso.nome.pt) + '" loading="lazy">'
+                  : '') +
+                '<div class="course-media-overlay"></div>' +
+                '<span class="course-code-badge">' + escapeHtml(meta.code) + '</span>' +
+                '<span class="course-active-flag">FILTRO ATIVO</span>' +
+              '</div>' +
+              '<div class="course-body">' +
+                '<h3 class="course-name">' + escapeHtml(curso.nome.pt) + '</h3>' +
+                '<p class="course-desc">' + escapeHtml(curso.descricao.pt) + '</p>' +
+                '<div class="course-metrics">' +
+                  '<span><strong>' + projetos.length + '</strong> projetos • <strong>' + students + '</strong> alunos</span>' +
+                  '<span>' + escapeHtml(turmas.join(' / ')) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      // Render Course Tabs in Control Deck
+      function renderCourseTabs() {
+        const tabs = [
+          { key: 'all', label: 'Todos', count: allProjects.length }
+        ].concat(courseKeys.map(key => {
+          const curso = SITE.cursos[key];
+          const meta = COURSE_META[key] || { short: curso.nome.pt };
+          return {
+            key,
+            label: meta.short,
+            count: (curso.projetos || []).length
+          };
+        }));
+
+        els.courseTabs.innerHTML = tabs.map(t => (
+          '<button type="button" role="tab" class="filter-pill ' + (state.course === t.key ? 'is-active' : '') + '" ' +
+            'data-tab-course="' + escapeHtml(t.key) + '" aria-selected="' + (state.course === t.key ? 'true' : 'false') + '">' +
+            '<span>' + escapeHtml(t.label) + '</span>' +
+            '<span class="pill-count">' + t.count + '</span>' +
+          '</button>'
+        )).join('');
+      }
+
+      // Render Turma Filter Pills (context-aware for selected course)
+      function renderTurmaFilters() {
+        const pool = state.course === 'all'
+          ? allProjects
+          : allProjects.filter(p => p.courseKey === state.course);
+
+        const turmaCounts = new Map();
+        pool.forEach(p => {
+          if (p.turma) {
+            turmaCounts.set(p.turma, (turmaCounts.get(p.turma) || 0) + 1);
+          }
+        });
+
+        // Reset turma if no longer valid in current course
+        if (state.turma !== 'all' && !turmaCounts.has(state.turma)) {
+          state.turma = 'all';
+        }
+
+        const chips = ['<span class="turma-label">Turma:</span>'];
+        chips.push(
+          '<button type="button" class="turma-pill ' + (state.turma === 'all' ? 'is-active' : '') + '" data-turma="all">' +
+            'Todas (' + pool.length + ')' +
+          '</button>'
+        );
+
+        turmaCounts.forEach((count, turma) => {
+          chips.push(
+            '<button type="button" class="turma-pill ' + (state.turma === turma ? 'is-active' : '') + '" data-turma="' + escapeHtml(turma) + '">' +
+              escapeHtml(turma) + ' (' + count + ')' +
+            '</button>'
+          );
+        });
+
+        els.turmaFilters.innerHTML = chips.join('');
+      }
+
+      // Compute & Render Filtered Projects Grid
+      function renderProjects() {
+        const q = normalizeText(state.query.trim());
+        state.filteredProjects = allProjects.filter(proj => {
+          if (state.course !== 'all' && proj.courseKey !== state.course) return false;
+          if (state.turma !== 'all' && proj.turma !== state.turma) return false;
+          if (q && !proj.searchBlob.includes(q)) return false;
+          return true;
+        });
+
+        const hasActiveFilter = state.course !== 'all' || state.turma !== 'all' || q.length > 0;
+        els.resultsCount.innerHTML =
+          'EXIBINDO <strong>' + state.filteredProjects.length + '</strong> DE ' + allProjects.length + ' PROJETOS';
+        els.resetFilters.hidden = !hasActiveFilter;
+        els.searchClear.classList.toggle('visible', state.query.length > 0);
+
+        if (state.filteredProjects.length === 0) {
+          els.projectsGrid.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-state-code">STATUS // 0 RESULTADOS ENCONTRADOS</div>' +
+              '<h3>Nenhum projeto corresponde aos filtros atuais</h3>' +
+              '<p>Tente ajustar o termo de busca, selecionar outra turma ou visualizar todos os cursos.</p>' +
+              '<button type="button" class="btn-hud btn-hud-cyan" id="empty-reset-btn">Restaurar todos os projetos</button>' +
+            '</div>';
+          const btn = document.getElementById('empty-reset-btn');
+          if (btn) btn.addEventListener('click', resetAllFilters);
+          return;
+        }
+
+        els.projectsGrid.innerHTML = state.filteredProjects.map((proj, idx) => {
+          const hasSite = isSafeUrl(proj.landing);
+          const hasFunc = isSafeUrl(proj.funcionamento);
+          const hasCom = isSafeUrl(proj.comercial);
+          const monogram = escapeHtml(getMonogram(proj.nome));
+
+          const mediaHtml = proj.imagem
+            ? '<img src="' + escapeHtml(proj.imagem) + '" alt="Capa do projeto ' + escapeHtml(proj.nome) + '" loading="lazy" ' +
+                'onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'card-media-fallback\',textContent:\'' + monogram + '\'}))">'
+            : '<div class="card-media-fallback">' + monogram + '</div>';
+
+          return (
+            '<article class="project-card" tabindex="0" role="button" data-project-index="' + idx + '" ' +
+              'aria-label="Inspecionar projeto ' + escapeHtml(proj.nome) + '">' +
+              '<div class="card-hud-top">' +
+                '<span class="card-id">[' + escapeHtml(proj.id.toUpperCase()) + ']</span>' +
+                '<div class="card-badges">' +
+                  '<span class="badge-course ' + escapeHtml(proj.courseAccent) + '">' + escapeHtml(proj.courseShort) + '</span>' +
+                  (proj.turma ? '<span class="badge-turma">' + escapeHtml(proj.turma) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="card-media">' +
+                mediaHtml +
+                '<div class="card-media-links" aria-label="Links disponíveis">' +
+                  '<span class="media-dot ' + (hasSite ? 'live' : '') + '">SITE</span>' +
+                  '<span class="media-dot ' + (hasFunc ? 'live' : '') + '">TÉC</span>' +
+                  '<span class="media-dot ' + (hasCom ? 'live' : '') + '">COM</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<h3 class="card-title">' + escapeHtml(proj.nome) + '</h3>' +
+                '<p class="card-subtitle">' + escapeHtml(proj.subtitulo) + '</p>' +
+                '<p class="card-desc">' + escapeHtml(proj.descricao) + '</p>' +
+                '<div class="card-footer">' +
+                  '<span class="card-team-meta"><strong>' + proj.alunosCount + '</strong> integrantes</span>' +
+                  '<span class="card-cta">Inspecionar →</span>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Modal Helpers
+      function renderActionLink(label, url, variantClass, iconText) {
+        if (isSafeUrl(url)) {
+          return (
+            '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="btn-hud ' + variantClass + '">' +
+              '<span>' + escapeHtml(label) + '</span>' +
+              '<span aria-hidden="true">' + iconText + '</span>' +
+            '</a>'
+          );
+        }
+        return (
+          '<span class="btn-hud btn-hud-disabled" aria-disabled="true">' +
+            '<span>' + escapeHtml(label) + '</span>' +
+            '<span>Em breve</span>' +
+          '</span>'
+        );
+      }
+
+      function openModal(index) {
+        if (index < 0 || index >= state.filteredProjects.length) return;
+        state.activeModalIndex = index;
+        const proj = state.filteredProjects[index];
+
+        els.modalMeta.innerHTML =
+          '<span class="card-id">SYS // ' + escapeHtml(proj.id.toUpperCase()) + '</span>' +
+          '<span class="badge-course ' + escapeHtml(proj.courseAccent) + '">' + escapeHtml(proj.courseName) + '</span>' +
+          (proj.turma ? '<span class="badge-turma">' + escapeHtml(proj.turma) + '</span>' : '');
+
+        els.modalTitle.textContent = proj.nome || 'Projeto';
+        els.modalSubtitle.textContent = proj.subtitulo || '';
+        els.modalDesc.textContent = proj.descricao || 'Descrição não informada.';
+
+        const monogram = escapeHtml(getMonogram(proj.nome));
+        if (proj.imagem) {
+          els.modalMedia.innerHTML =
+            '<img src="' + escapeHtml(proj.imagem) + '" alt="Capa do projeto ' + escapeHtml(proj.nome) + '" ' +
+            'onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'card-media-fallback\',textContent:\'' + monogram + '\'}))">';
+        } else {
+          els.modalMedia.innerHTML = '<div class="card-media-fallback">' + monogram + '</div>';
+        }
+
+        els.modalLinks.innerHTML =
+          renderActionLink('Visitar site', proj.landing, 'btn-hud-primary', '↗') +
+          renderActionLink('Funcionamento', proj.funcionamento, 'btn-hud-cyan', '▶') +
+          renderActionLink('Comercial', proj.comercial, 'btn-hud-amber', '▶');
+
+        // Team
+        els.modalTeamHeading.textContent = 'Integrantes (' + proj.alunosCount + ')';
+        if (proj.integrantesList.length > 0) {
+          els.modalTeam.innerHTML = proj.integrantesList
+            .map(member => '<li class="integrante-chip">' + escapeHtml(member) + '</li>')
+            .join('');
+        } else {
+          els.modalTeam.innerHTML = '<li class="integrante-chip">' + proj.alunosCount + ' integrantes</li>';
+        }
+
+        // Schedule
+        const agenda = Array.isArray(proj.apresentacao) ? proj.apresentacao : [];
+        if (agenda.length > 0) {
+          els.modalSchedule.innerHTML = agenda.map(slot => (
+            '<div class="schedule-item">' +
+              '<span class="schedule-date">' + escapeHtml(slot.data || '') + '</span>' +
+              '<span class="schedule-time">' + escapeHtml(slot.horario || '') + '</span>' +
+            '</div>'
+          )).join('');
+        } else {
+          els.modalSchedule.innerHTML =
+            '<div class="schedule-item"><span class="schedule-time">Consulte a programação geral do evento.</span></div>';
+        }
+
+        els.modalCounter.textContent = pad2(index + 1) + ' / ' + pad2(state.filteredProjects.length);
+        els.modalPrev.disabled = state.filteredProjects.length <= 1;
+        els.modalNext.disabled = state.filteredProjects.length <= 1;
+
+        els.modal.classList.add('is-open');
+        els.modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        els.modalClose.focus();
+      }
+
+      function closeModal() {
+        els.modal.classList.remove('is-open');
+        els.modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        state.activeModalIndex = -1;
+      }
+
+      function stepModal(delta) {
+        if (state.activeModalIndex < 0 || state.filteredProjects.length === 0) return;
+        const next = (state.activeModalIndex + delta + state.filteredProjects.length) % state.filteredProjects.length;
+        openModal(next);
+      }
+
+      function selectCourse(courseKey, scrollToCatalog) {
+        state.course = courseKey;
+        state.turma = 'all';
+        renderCourses();
+        renderCourseTabs();
+        renderTurmaFilters();
+        renderProjects();
+        if (scrollToCatalog) {
+          const target = document.getElementById('projetos');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function resetAllFilters() {
+        state.course = 'all';
+        state.turma = 'all';
+        state.query = '';
+        els.searchInput.value = '';
+        renderCourses();
+        renderCourseTabs();
+        renderTurmaFilters();
+        renderProjects();
+      }
+
+      // Event Listeners
+      els.coursesGrid.addEventListener('click', function (e) {
+        const card = e.target.closest('.course-card');
+        if (!card) return;
+        const key = card.getAttribute('data-course');
+        const next = state.course === key ? 'all' : key;
+        selectCourse(next, next !== 'all');
+      });
+
+      els.courseTabs.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-tab-course]');
+        if (!btn) return;
+        selectCourse(btn.getAttribute('data-tab-course'), false);
+      });
+
+      els.turmaFilters.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-turma]');
+        if (!btn) return;
+        state.turma = btn.getAttribute('data-turma');
+        renderTurmaFilters();
+        renderProjects();
+      });
+
+      els.searchInput.addEventListener('input', function (e) {
+        state.query = e.target.value;
+        renderProjects();
+      });
+
+      els.searchClear.addEventListener('click', function () {
+        state.query = '';
+        els.searchInput.value = '';
+        els.searchInput.focus();
+        renderProjects();
+      });
+
+      els.resetFilters.addEventListener('click', resetAllFilters);
+
+      els.projectsGrid.addEventListener('click', function (e) {
+        const card = e.target.closest('.project-card');
+        if (!card) return;
+        openModal(Number(card.getAttribute('data-project-index')));
+      });
+
+      els.projectsGrid.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.project-card');
+        if (!card) return;
+        e.preventDefault();
+        openModal(Number(card.getAttribute('data-project-index')));
+      });
+
+      els.modalClose.addEventListener('click', closeModal);
+      els.modalPrev.addEventListener('click', function () { stepModal(-1); });
+      els.modalNext.addEventListener('click', function () { stepModal(1); });
+
+      els.modal.addEventListener('click', function (e) {
+        if (e.target === els.modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!els.modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          closeModal();
+        } else if (e.key === 'ArrowLeft') {
+          stepModal(-1);
+        } else if (e.key === 'ArrowRight') {
+          stepModal(1);
+        }
+      });
+
+      const layoutSwitcherSelect = document.getElementById('layout-switcher-select');
+      if (layoutSwitcherSelect) {
+        layoutSwitcherSelect.addEventListener('change', function () {
+          if (this.value && this.value !== 'layout-cyber.html') {
+            window.location.href = this.value;
+          }
+        });
+      }
+
+      // Init
+      populateStaticInfo();
+      renderTelemetry();
+      renderCourses();
+      renderCourseTabs();
+      renderTurmaFilters();
+      renderProjects();
+    })();
+  </script>
+</body>
+
+</html>

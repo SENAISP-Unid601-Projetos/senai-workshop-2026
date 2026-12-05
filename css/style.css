@@ -115,6 +115,58 @@ button {
   color: var(--red)
 }
 
+/* Seletor de Interface (Layouts) */
+.layout-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 12px;
+  cursor: pointer;
+  position: relative;
+}
+
+.layout-switcher:focus-within {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(227, 6, 19, 0.22);
+}
+
+.layout-switcher-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--red);
+  flex-shrink: 0;
+}
+
+.layout-switcher-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.layout-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 1px 16px 1px 2px;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+
+.layout-select option {
+  background: var(--card);
+  color: var(--text);
+}
+
 /* Botão Seletor de Idioma (PT / EN) */
 .btn-lang {
   display: inline-flex;
@@ -2494,8 +2546,22 @@ body.modal-open {
   }
 
   .header-actions .btn-ghost {
-    padding: 6px 12px;
+    padding: 6px 10px;
     font-size: .8rem;
+  }
+
+  .layout-switcher {
+    padding: 5px 8px;
+    gap: 4px;
+  }
+
+  .layout-switcher-label {
+    display: none;
+  }
+
+  .layout-select {
+    font-size: 0.78rem;
+    max-width: 96px;
   }
 
   .hero-cta {
